@@ -70,36 +70,36 @@ Source: https://github.com/cncf/artwork/tree/master/projects/kubernetes/certifie
 
 | Release | Manifest | Kubernetes Version                                                      |
 | -- | --- |-------------------------------------------------------------------------|
-| 10 | [v1-36-eks-10](https://distro.eks.amazonaws.com/kubernetes-1-36/kubernetes-1-36-eks-10.yaml) | [v1.36.5](https://github.com/kubernetes/kubernetes/release/tag/v1.36.5) |
+| 11 | [v1-36-eks-11](https://distro.eks.amazonaws.com/kubernetes-1-36/kubernetes-1-36-eks-11.yaml) | [v1.36.5](https://github.com/kubernetes/kubernetes/release/tag/v1.36.5) |
 
 ### Kubernetes 1-35
 
 | Release | Manifest | Kubernetes Version                                                      |
 | -- | --- |-------------------------------------------------------------------------|
-| 16 | [v1-35-eks-16](https://distro.eks.amazonaws.com/kubernetes-1-35/kubernetes-1-35-eks-16.yaml) | [v1.35.9](https://github.com/kubernetes/kubernetes/release/tag/v1.35.9) |
+| 17 | [v1-35-eks-17](https://distro.eks.amazonaws.com/kubernetes-1-35/kubernetes-1-35-eks-17.yaml) | [v1.35.9](https://github.com/kubernetes/kubernetes/release/tag/v1.35.9) |
 
 ### Kubernetes 1-34
 
 | Release | Manifest | Kubernetes Version                                                      |
 | -- | --- |-------------------------------------------------------------------------|
-| 25 | [v1-34-eks-25](https://distro.eks.amazonaws.com/kubernetes-1-34/kubernetes-1-34-eks-25.yaml) | [v1.34.12](https://github.com/kubernetes/kubernetes/release/tag/v1.34.12) |
+| 26 | [v1-34-eks-26](https://distro.eks.amazonaws.com/kubernetes-1-34/kubernetes-1-34-eks-26.yaml) | [v1.34.12](https://github.com/kubernetes/kubernetes/release/tag/v1.34.12) |
 ### Kubernetes 1-33
 
 | Release | Manifest | Kubernetes Version                                                      |
 | -- | --- |-------------------------------------------------------------------------|
-| 34 | [v1-33-eks-34](https://distro.eks.amazonaws.com/kubernetes-1-33/kubernetes-1-33-eks-34.yaml) | [v1.33.13](https://github.com/kubernetes/kubernetes/release/tag/v1.33.13) |
+| 35 | [v1-33-eks-35](https://distro.eks.amazonaws.com/kubernetes-1-33/kubernetes-1-33-eks-35.yaml) | [v1.33.13](https://github.com/kubernetes/kubernetes/release/tag/v1.33.13) |
 
 ### Kubernetes 1-32
 
 | Release | Manifest | Kubernetes Version                                                      |
 | -- | --- |-------------------------------------------------------------------------|
-| 44 | [v1-32-eks-44](https://distro.eks.amazonaws.com/kubernetes-1-32/kubernetes-1-32-eks-44.yaml) | [v1.32.13](https://github.com/kubernetes/kubernetes/release/tag/v1.32.13) |
+| 45 | [v1-32-eks-45](https://distro.eks.amazonaws.com/kubernetes-1-32/kubernetes-1-32-eks-45.yaml) | [v1.32.13](https://github.com/kubernetes/kubernetes/release/tag/v1.32.13) |
 
 ### Kubernetes 1-31
 
 | Release | Manifest | Kubernetes Version                                                        |
 | -- | --- |---------------------------------------------------------------------------|
-| 51 | [v1-31-eks-51](https://distro.eks.amazonaws.com/kubernetes-1-31/kubernetes-1-31-eks-51.yaml) | [v1.31.14](https://github.com/kubernetes/kubernetes/release/tag/v1.31.14) |
+| 52 | [v1-31-eks-52](https://distro.eks.amazonaws.com/kubernetes-1-31/kubernetes-1-31-eks-52.yaml) | [v1.31.14](https://github.com/kubernetes/kubernetes/release/tag/v1.31.14) |
 
 ### Kubernetes 1-30
 
