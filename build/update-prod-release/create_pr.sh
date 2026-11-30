@@ -26,62 +26,19 @@ source "${REPO_ROOT}/build/lib/release_pr.sh"
 
 MAIN_BRANCH="${PULL_BASE_REF:-main}"
 PR_BRANCH="prod-release-${MAIN_BRANCH}"
-INTERNAL_BUILDS_PR_BRANCH="internal-builds-${MAIN_BRANCH}"
 DRY_RUN="${DRY_RUN:-false}"
 AUTOMATED_RELEASE_BRANCHES=(1-31 1-32 1-33 1-34 1-35 1-36)
 
-# Prints files changed between the dev release commit and ref that can change what this branch's prod release builds.
-function changed_build_inputs() {
+# Prints CoreDNS files, shared or owned by this branch, that changed between the dev release commit and ref.
+function changed_coredns_files() {
     local -r dev_commit="$1"
     local -r ref="$2"
     local -r release_branch="$3"
-    local -r ignored='^(docs/|\.github/|development/|build/update-[^/]+/|build/lib/release_pr\.sh$|release/(SUPPORTED_RELEASE_BRANCHES|DEFAULT_RELEASE_BRANCH)$|EKS_DISTRO_[A-Z0-9_]*TAG_FILE$)|\.md$|(^|/)(go\.sum|go\.mod|Help\.mk|[A-Z_]*ATTRIBUTION\.txt|CHECKSUMS|LICENSE|NOTICE|OWNERS)$'
-    local -r internal_outputs="^projects/(kubernetes/kubernetes|kubernetes/cloud-provider-aws|kubernetes-sigs/aws-iam-authenticator|etcd-io/etcd|containernetworking/plugins)/${release_branch}/(.*/)?(GIT_TAG|GOLANG_VERSION)$"
-    local changed
-    changed=$(git diff --name-only "${dev_commit}" "${ref}")
-    changed=$(grep -vE "${ignored}" <<< "${changed}" || true)
-    grep -vE "^release/1-[0-9]+/|^projects/[^/]+/[^/]+/1-[0-9]+/" <<< "${changed}" || true
-    grep -E "^release/${release_branch}/development/|^projects/[^/]+/[^/]+/${release_branch}/" <<< "${changed}" \
-        | grep -vE "${internal_outputs}" \
-        || true
-}
-
-function pinned_tags() {
-    local -r release_branch="$1"
-    local -r platform_version="$2"
-    local -r prefix="kubernetes-${release_branch}/releases/${platform_version}/artifacts/"
-    local keys
-    keys=$(aws s3api list-objects-v2 --bucket "${RELEASE_PR_DEV_RELEASE_BUCKET}" --prefix "${prefix}" \
-        --query "Contents[].Key" --output text | tr '\t' '\n')
-
-    local kubernetes ccm authenticator etcd
-    kubernetes=$(grep -oE "^${prefix//./\\.}kubernetes/v[^/]+/" <<< "${keys}" | awk -F/ '{print $(NF-1)}' | sort -u | head -1 || true)
-    ccm=$(grep -oE "^${prefix//./\\.}cloud-provider-aws/v[^/]+/" <<< "${keys}" | awk -F/ '{print $(NF-1)}' | sort -u | head -1 \
-        | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' || true)
-    authenticator=$(grep -oE "^${prefix//./\\.}aws-iam-authenticator/[^/]+/" <<< "${keys}" | awk -F/ '{print $(NF-1)}' | sort -u \
-        | grep -E '^(v[0-9]|[0-9].*-v[0-9])' | sort -V | tail -1 || true)
-    etcd=$(aws s3 cp "s3://${RELEASE_PR_DEV_RELEASE_BUCKET}/${prefix}etcd/.git_tag" - | tr -d '[:space:]')
-    etcd=$("${REPO_ROOT}/projects/etcd-io/etcd/build/effective_git_tag.sh" "${release_branch}" "${etcd}")
-
-    echo "kubernetes/kubernetes ${kubernetes}"
-    echo "kubernetes/cloud-provider-aws ${ccm}"
-    echo "kubernetes-sigs/aws-iam-authenticator ${authenticator}"
-    echo "etcd-io/etcd ${etcd}"
-}
-
-# Prints "project committed=X pinned=Y" for each project whose committed GIT_TAG does not match the pinned artifacts.
-function git_tag_mismatches() {
-    local -r ref="$1"
-    local -r release_branch="$2"
-    local -r platform_version="$3"
-    local tags project pinned committed
-    tags=$(pinned_tags "${release_branch}" "${platform_version}")
-    while read -r project pinned; do
-        committed=$(release_pr::read_file "${ref}" "projects/${project}/${release_branch}/GIT_TAG")
-        if [ "${committed}" != "${pinned}" ]; then
-            echo "${project} committed=${committed:-none} pinned=${pinned:-none}"
-        fi
-    done <<< "${tags}"
+    local -r ignored='(^|/)([A-Z_]*ATTRIBUTION\.txt|CHECKSUMS|Help\.mk|go\.mod|go\.sum)$|\.md$'
+    git diff --name-only "${dev_commit}" "${ref}" -- projects/coredns/coredns/ ":(exclude,glob)projects/coredns/coredns/1-*/**" \
+        | grep -vE "${ignored}" || true
+    git diff --name-only "${dev_commit}" "${ref}" -- "projects/coredns/coredns/${release_branch}/" \
+        | grep -vE "${ignored}" || true
 }
 
 # Prints the reason a branch cannot be prod released from ref, or nothing when it can.
@@ -89,9 +46,8 @@ function prod_blocker() {
     local -r ref="$1"
     local -r release_branch="$2"
     local -r dev_commit="$3"
-    local -r dev_pin="$4"
 
-    local dev_state build_state inputs mismatches
+    local dev_state build_state coredns_files
     dev_state=$(release_pr::job_state "${dev_commit}" "dev-release-${release_branch}-postsubmit")
     build_state=$(release_pr::job_state "${dev_commit}" "build-${release_branch}-postsubmit")
     if [ "${dev_state}" != "success" ] || [ "${build_state}" != "success" ]; then
@@ -99,15 +55,9 @@ function prod_blocker() {
         return 0
     fi
 
-    inputs=$(changed_build_inputs "${dev_commit}" "${ref}" "${release_branch}")
-    if [ -n "${inputs}" ]; then
-        echo "build inputs changed after the dev release, so cut a new dev release first ($(release_pr::join ", " ${inputs}))"
-        return 0
-    fi
-
-    mismatches=$(git_tag_mismatches "${ref}" "${release_branch}" "${dev_pin}")
-    if [ -n "${mismatches}" ]; then
-        echo "merge the internal-builds GIT_TAG PR first ($(release_pr::join "; " "${mismatches}"))"
+    coredns_files=$(changed_coredns_files "${dev_commit}" "${ref}" "${release_branch}")
+    if [ -n "${coredns_files}" ]; then
+        echo "CoreDNS changed after the dev release. Cut a new dev release first ($(release_pr::join ", " ${coredns_files}))"
         return 0
     fi
 }
@@ -149,13 +99,8 @@ release_pr::require_job
 release_pr::fetch_main "${MAIN_BRANCH}"
 MAIN_REF="upstream/${MAIN_BRANCH}"
 
-INTERNAL_BUILDS_FILES=""
 if [ "${DRY_RUN}" != "true" ]; then
     release_pr::setup
-    INTERNAL_BUILDS_PR=$(release_pr::open_number "${INTERNAL_BUILDS_PR_BRANCH}")
-    if [ -n "${INTERNAL_BUILDS_PR}" ]; then
-        INTERNAL_BUILDS_FILES=$(release_pr::pr_files "${INTERNAL_BUILDS_PR}")
-    fi
 fi
 
 BRANCHES=()
@@ -173,27 +118,31 @@ for RELEASE_BRANCH in "${AUTOMATED_RELEASE_BRANCHES[@]}"; do
         echo "Skipping ${RELEASE_BRANCH} because it has no development or production RELEASE file"
         continue
     fi
-    if git merge-base --is-ancestor "${DEV_COMMIT}" "${PROD_COMMIT}"; then
-        echo "${RELEASE_BRANCH} prod release already follows its latest dev release"
-        continue
-    fi
 
     DEV_PIN=$(release_pr::read_file "${DEV_COMMIT}" "release/${RELEASE_BRANCH}/development/PLATFORM_VERSION")
     if [ -z "${DEV_PIN}" ]; then
         WAITING+=("${RELEASE_BRANCH}: the latest dev release has no development/PLATFORM_VERSION")
         continue
     fi
-    if [[ ! "${DEV_PIN}" =~ ^eks\.[0-9]+$ ]]; then
-        echo "Skipping ${RELEASE_BRANCH} because its dev release is custom release ${DEV_PIN}"
+    if [[ ! "${DEV_PIN}" =~ ^eks\.[0-9]+(-custom\.[0-9]+)?$ ]]; then
+        echo "Skipping ${RELEASE_BRANCH} because its dev release platform version ${DEV_PIN} is neither eks.<N> nor eks.<N>-custom.<M>"
+        continue
+    fi
+    PROD_PIN=$(release_pr::read_file "${PROD_COMMIT}" "release/${RELEASE_BRANCH}/production/PLATFORM_VERSION")
+    if [ -z "${PROD_PIN}" ]; then
+        PROD_DEV_COMMIT=$(release_pr::last_commit "${PROD_COMMIT}" "release/${RELEASE_BRANCH}/development/RELEASE")
+        PROD_PIN=$(release_pr::read_file "${PROD_DEV_COMMIT}" "release/${RELEASE_BRANCH}/development/PLATFORM_VERSION")
+    fi
+    if [ "${DEV_PIN}" == "${PROD_PIN}" ]; then
+        if git merge-base --is-ancestor "${DEV_COMMIT}" "${PROD_COMMIT}"; then
+            echo "${RELEASE_BRANCH} prod release already follows its latest dev release"
+        else
+            echo "Skipping ${RELEASE_BRANCH} because prod is already on ${PROD_PIN}. Cut a prod release for this dev release manually."
+        fi
         continue
     fi
 
-    if [ -n "${INTERNAL_BUILDS_FILES}" ] && grep -qE "^projects/[^/]+/[^/]+/${RELEASE_BRANCH}/" <<< "${INTERNAL_BUILDS_FILES}"; then
-        WAITING+=("${RELEASE_BRANCH}: merge the open internal-builds GIT_TAG PR first")
-        continue
-    fi
-
-    BLOCKER=$(prod_blocker "${MAIN_REF}" "${RELEASE_BRANCH}" "${DEV_COMMIT}" "${DEV_PIN}")
+    BLOCKER=$(prod_blocker "${MAIN_REF}" "${RELEASE_BRANCH}" "${DEV_COMMIT}")
     if [ -n "${BLOCKER}" ]; then
         WAITING+=("${RELEASE_BRANCH}: ${BLOCKER}")
         continue
@@ -214,7 +163,7 @@ fi
 if [ "${#BRANCHES[@]}" -eq 0 ]; then
     echo "No release branch is ready for a prod release"
     if [ "${DRY_RUN}" != "true" ]; then
-        release_pr::close_stale "${PR_BRANCH}" "No release branch is ready for a prod release anymore, so this PR is no longer needed."
+        release_pr::close_stale "${PR_BRANCH}" "This PR is no longer needed because no release branch is ready for a prod release."
     fi
     exit 0
 fi
