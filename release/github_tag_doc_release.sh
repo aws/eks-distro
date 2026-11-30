@@ -29,10 +29,11 @@ export GH_TOKEN
 
 function tag_commit() {
   local -r tag="$1"
-  local existing tag_object
-  existing=$(gh api "repos/${REPO}/git/ref/tags/${tag}" --jq .object.sha 2>/dev/null || true)
-  if [ -n "${existing}" ]; then
-    existing=$(gh api "repos/${REPO}/git/tags/${existing}" --jq .object.sha 2>/dev/null || echo "${existing}")
+  local ref_sha existing tag_object
+  if ref_sha=$(gh api "repos/${REPO}/git/ref/tags/${tag}" --jq .object.sha 2>/dev/null); then
+    if ! existing=$(gh api "repos/${REPO}/git/tags/${ref_sha}" --jq .object.sha 2>/dev/null); then
+      existing="${ref_sha}"
+    fi
     if [ "${existing}" != "${PULL_BASE_SHA}" ]; then
       echo "Tag ${tag} already exists on ${existing}, not ${PULL_BASE_SHA}" >&2
       return 1
