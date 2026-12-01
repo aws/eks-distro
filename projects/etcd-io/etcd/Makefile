@@ -33,6 +33,10 @@ include $(BASE_DIRECTORY)/Common.mk
 build: validate-cli-version
 release: validate-cli-version
 
+.PHONY: update-internal-build-files
+update-internal-build-files:
+	latest=$$(build/latest_patch_git_tag.sh $(CLONE_URL) $(GIT_TAG)) && echo "$$latest" > $(RELEASE_BRANCH)/GIT_TAG
+
 # To ensure this will work on mac, instead of building those archs
 # only build it when run. on a linux builder this extra make will be a noop
 .PHONY: validate-cli-version

@@ -17,17 +17,11 @@ set -euo pipefail
 
 RELEASE_BRANCH="$1"
 INTERNAL_GIT_TAG="$2"
+MIN_VERSION="$(cat "$(dirname "$0")/../${RELEASE_BRANCH}/GIT_TAG")"
 
 if [ -z "${INTERNAL_GIT_TAG}" ]; then
   echo "ERROR: no etcd git tag was provided for ${RELEASE_BRANCH}" >&2
   exit 1
-fi
-
-# Only K8s 1.36+ moves to etcd 3.6.x; older release branches stay on 3.5.x
-if [ "${RELEASE_BRANCH##*-}" -ge 36 ]; then
-  MIN_VERSION="v3.6.17"
-else
-  MIN_VERSION="v3.5.36"
 fi
 
 if [[ "$(printf '%s\n' "${MIN_VERSION}" "${INTERNAL_GIT_TAG}" | sort -V | head -1)" != "${MIN_VERSION}" ]]; then
