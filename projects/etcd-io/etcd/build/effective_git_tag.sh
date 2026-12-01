@@ -23,11 +23,11 @@ if [ -z "${INTERNAL_GIT_TAG}" ]; then
   exit 1
 fi
 
-# Only K8s 1.36+ moves to etcd 3.6.x; older release branches stay on v3.5.21
+# Only K8s 1.36+ moves to etcd 3.6.x; older release branches stay on 3.5.x
 if [ "${RELEASE_BRANCH##*-}" -ge 36 ]; then
-  MIN_VERSION="v3.6.12"
+  MIN_VERSION="v3.6.17"
 else
-  MIN_VERSION="v3.5.21"
+  MIN_VERSION="v3.5.36"
 fi
 
 if [[ "$(printf '%s\n' "${MIN_VERSION}" "${INTERNAL_GIT_TAG}" | sort -V | head -1)" != "${MIN_VERSION}" ]]; then
