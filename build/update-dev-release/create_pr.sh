@@ -70,7 +70,7 @@ function is_complete() {
     local newest
     newest=$(awk '{print $2}' <<< "${objects}" | sort | tail -1)
     if [ $(( $(date +%s) - $(date -d "${newest}" +%s) )) -lt "${MIN_COPY_AGE_SECONDS}" ]; then
-        echo "${release_branch} ${platform_version} was written at ${newest}, so the copy may still be running" >&2
+        echo "${release_branch} ${platform_version} was written at ${newest} and the copy may still be running" >&2
         echo "incomplete"
         return 0
     fi
@@ -153,20 +153,29 @@ for RELEASE_BRANCH in "${AUTOMATED_RELEASE_BRANCHES[@]}"; do
         echo "Skipping ${RELEASE_BRANCH} because it has no development RELEASE or PLATFORM_VERSION file"
         continue
     fi
-    if [[ ! "${PINNED}" =~ ^eks\.[0-9]+$ ]]; then
-        echo "Skipping ${RELEASE_BRANCH} because it is pinned to custom release ${PINNED}"
+    # Compare against the last built pin because a PLATFORM_VERSION change without a RELEASE bump is never built.
+    DEV_COMMIT=$(release_pr::last_commit "${MAIN_REF}" "release/${RELEASE_BRANCH}/development/RELEASE")
+    BUILT=$(release_pr::read_file "${DEV_COMMIT}" "${PIN_FILE}")
+    if [ -z "${BUILT}" ]; then
+        BASE=""
+    elif [[ "${BUILT}" =~ ^eks\.([0-9]+)-custom\.[0-9]+$ ]]; then
+        BASE="eks.${BASH_REMATCH[1]}"
+    elif [[ "${BUILT}" =~ ^eks\.[0-9]+$ ]]; then
+        BASE="${BUILT}"
+    else
+        echo "Skipping ${RELEASE_BRANCH} because its last dev release used unrecognized platform version ${BUILT}"
         continue
     fi
 
-    NEXT=$(newest_complete_after "${RELEASE_BRANCH}" "${PINNED}")
+    NEXT=$(newest_complete_after "${RELEASE_BRANCH}" "${BASE}")
     if [ -z "${NEXT}" ]; then
-        echo "${RELEASE_BRANCH} has no complete platform version newer than ${PINNED}"
+        echo "${RELEASE_BRANCH} has no complete platform version newer than ${BASE:-none}"
         continue
     fi
 
-    echo "${RELEASE_BRANCH} moves from ${PINNED} to ${NEXT}"
+    echo "${RELEASE_BRANCH} moves from ${BUILT:-none} to ${NEXT}"
     BRANCHES+=("${RELEASE_BRANCH}")
-    FROM_VERSIONS+=("${PINNED}")
+    FROM_VERSIONS+=("${BUILT:-none}")
     TO_VERSIONS+=("${NEXT}")
     DEV_RELEASES+=("$(( DEV_RELEASE + 1 ))")
     CHANGED_FILES+=("release/${RELEASE_BRANCH}/development/RELEASE" "${PIN_FILE}")
@@ -176,7 +185,7 @@ if [ "${#BRANCHES[@]}" -eq 0 ]; then
     echo "No release branch has a newer complete platform version"
     if [ "${DRY_RUN}" != "true" ]; then
         release_pr::setup
-        release_pr::close_stale "${PR_BRANCH}" "No release branch has a newer complete platform version than main, so this PR is no longer needed."
+        release_pr::close_stale "${PR_BRANCH}" "This PR is no longer needed because no release branch has a newer complete platform version than main."
     fi
     exit 0
 fi

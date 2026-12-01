@@ -21,7 +21,7 @@ RELEASE_PR_DEV_RELEASE_BUCKET="eks-distro-dev-release-artifacts"
 
 function release_pr::require_job() {
     if [ "${DRY_RUN:-false}" != "true" ] && [ -z "${JOB_TYPE:-}" ]; then
-        echo "Not running in a Prow job, so nothing is pushed. Set DRY_RUN=true to preview."
+        echo "Not running in a Prow job. Nothing is pushed. Set DRY_RUN=true to preview."
         exit 0
     fi
 }
@@ -78,6 +78,7 @@ function release_pr::last_commit() {
 function release_pr::read_file() {
     local -r ref="$1"
     local -r path="$2"
+    [ -n "${ref}" ] || return 0
     if git cat-file -e "${ref}:${path}" 2>/dev/null; then
         git show "${ref}:${path}" | tr -d '[:space:]'
     fi
@@ -104,11 +105,6 @@ function release_pr::open_number() {
     local -r pr_branch="$1"
     gh pr list --repo "${RELEASE_PR_UPSTREAM_REPO}" --author "${RELEASE_PR_ORIGIN_ORG}" --head "${pr_branch}" \
         --state open --json number --jq ".[0].number // empty"
-}
-
-function release_pr::pr_files() {
-    local -r pr_number="$1"
-    gh api --paginate "repos/${RELEASE_PR_UPSTREAM_REPO}/pulls/${pr_number}/files?per_page=100" --jq ".[].filename"
 }
 
 # Prints "yes" when a person closed an unmerged bot PR with this title, ignoring PRs the bot closed itself.
@@ -179,7 +175,7 @@ function release_pr::publish() {
     if [ -z "${pr_number}" ]; then
         rejected=$(release_pr::was_rejected "${pr_branch}" "${RELEASE_PR_KEY}")
         if [ "${rejected}" == "yes" ]; then
-            echo "A reviewer closed a PR for ${RELEASE_PR_KEY} without merging it, so it is not reopened"
+            echo "Not reopening a PR for ${RELEASE_PR_KEY} because a reviewer closed it without merging"
             return 0
         fi
     fi

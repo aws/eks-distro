@@ -34,6 +34,16 @@ function manifest_url() {
     echo "https://distro.eks.amazonaws.com/kubernetes-$1/kubernetes-$1-eks-$2.yaml"
 }
 
+function recent_dev_pins() {
+    local -r ref="$1"
+    local -r release_branch="$2"
+    local commit
+    for commit in $(git log -n 10 --format=%H "${ref}" -- "release/${release_branch}/development/RELEASE"); do
+        release_pr::read_file "${commit}" "release/${release_branch}/development/PLATFORM_VERSION"
+        echo
+    done
+}
+
 function release_key() {
     local entries=()
     local i
@@ -48,7 +58,7 @@ function pr_title() {
 }
 
 function pr_body() {
-    printf "Adds release docs for prod releases whose prod-release postsubmit passed.\n\n"
+    printf "Adds release docs for prod releases whose prod release and build postsubmits passed.\n\n"
     printf "| Release branch | Prod release | Manifest |\n"
     printf "|---|---|---|\n"
     local i
@@ -57,7 +67,7 @@ function pr_body() {
     done
     printf "\n"
     if [ "${#FAILED[@]}" -gt 0 ]; then
-        printf "Docs generation failed for these branches, so they are not included. See the job logs.\n\n"
+        printf "These branches are not included because docs generation failed. See the job logs.\n\n"
         printf -- "- %s\n" "${FAILED[@]}"
         printf "\n"
     fi
@@ -88,8 +98,15 @@ for RELEASE_BRANCH in "${AUTOMATED_RELEASE_BRANCHES[@]}"; do
 
     PROD_COMMIT=$(release_pr::last_commit "${MAIN_REF}" "release/${RELEASE_BRANCH}/production/RELEASE")
     PROD_STATE=$(release_pr::job_state "${PROD_COMMIT}" "prod-release-${RELEASE_BRANCH}-postsubmit")
-    if [ "${PROD_STATE}" != "success" ]; then
-        echo "${RELEASE_BRANCH} prod release ${PROD_RELEASE} postsubmit is ${PROD_STATE}"
+    BUILD_STATE=$(release_pr::job_state "${PROD_COMMIT}" "build-${RELEASE_BRANCH}-postsubmit")
+    if [ "${PROD_STATE}" != "success" ] || [ "${BUILD_STATE}" != "success" ]; then
+        echo "${RELEASE_BRANCH} prod release ${PROD_RELEASE} commit has prod-release ${PROD_STATE} and build ${BUILD_STATE}"
+        continue
+    fi
+
+    PROD_PIN=$(release_pr::read_file "${PROD_COMMIT}" "release/${RELEASE_BRANCH}/production/PLATFORM_VERSION")
+    if [ -z "${PROD_PIN}" ] || ! grep -qxF "${PROD_PIN}" <<< "$(recent_dev_pins "${PROD_COMMIT}" "${RELEASE_BRANCH}")"; then
+        echo "${RELEASE_BRANCH} prod release ${PROD_RELEASE} is on ${PROD_PIN:-no platform version}, which no recent dev release used. Check release/${RELEASE_BRANCH}/production/PLATFORM_VERSION."
         continue
     fi
 
@@ -107,7 +124,7 @@ if [ "${#CANDIDATES[@]}" -eq 0 ]; then
     echo "No release branch needs docs"
     if [ "${DRY_RUN}" != "true" ]; then
         release_pr::setup
-        release_pr::close_stale "${PR_BRANCH}" "Every passing prod release on main already has docs, so this PR is no longer needed."
+        release_pr::close_stale "${PR_BRANCH}" "This PR is no longer needed because every passing prod release on main already has docs."
     fi
     exit 0
 fi
