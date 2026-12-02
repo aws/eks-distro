@@ -17,7 +17,14 @@ set -euo pipefail
 
 CLONE_URL="$1"
 CURRENT_GIT_TAG="$2"
+INTERNAL_GIT_TAG="$3"
 MINOR="${CURRENT_GIT_TAG%.*}"
+INTERNAL_MINOR="${INTERNAL_GIT_TAG%.*}"
+
+if [ "${MINOR}" = "${INTERNAL_MINOR}" ] || [ "$(printf '%s\n' "${MINOR}" "${INTERNAL_MINOR}" | sort -V | tail -1)" != "${MINOR}" ]; then
+  echo "${CURRENT_GIT_TAG}"
+  exit 0
+fi
 
 LATEST_GIT_TAG="$(git ls-remote --tags --refs "${CLONE_URL}" "refs/tags/${MINOR}.*" \
   | sed 's|.*refs/tags/||' \
