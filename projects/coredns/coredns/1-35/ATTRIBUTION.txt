@@ -191,7 +191,7 @@ https://github.com/hashicorp/cronexpr
 ** github.com/infobloxopen/go-trees; version v0.0.0-20200715205103-96a057b8dfb9 --
 https://github.com/infobloxopen/go-trees
 
-** github.com/klauspost/compress; version v1.19.1 --
+** github.com/klauspost/compress; version v1.20.2 --
 https://github.com/klauspost/compress
 
 ** github.com/mholt/acmez/v3; version v3.1.6 --
@@ -275,13 +275,16 @@ https://github.com/open-telemetry/opentelemetry-collector
 ** go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp; version v0.69.0 --
 https://github.com/open-telemetry/opentelemetry-go-contrib
 
-** go.opentelemetry.io/otel; version v1.44.0 --
+** go.opentelemetry.io/otel; version v1.47.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/metric; version v1.44.0 --
+** go.opentelemetry.io/otel/log; version v1.47.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/trace; version v1.44.0 --
+** go.opentelemetry.io/otel/metric; version v1.47.0 --
+https://github.com/open-telemetry/opentelemetry-go
+
+** go.opentelemetry.io/otel/trace; version v1.47.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
 ** go.opentelemetry.io/proto/otlp; version v1.9.0 --
@@ -996,7 +999,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/klauspost/compress/internal/snapref; version v1.19.1 --
+** github.com/klauspost/compress/internal/snapref; version v1.20.2 --
 https://github.com/klauspost/compress
 
 Copyright (c) 2011 The Snappy-Go Authors. All rights reserved.
@@ -1029,7 +1032,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/klauspost/compress/s2; version v1.19.1 --
+** github.com/klauspost/compress/s2; version v1.20.2 --
 https://github.com/klauspost/compress
 
 Copyright (c) 2011 The Snappy-Go Authors. All rights reserved.
@@ -1374,7 +1377,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ** golang.org/go; version go1.26.11 --
 https://github.com/golang/go
 
-** golang.org/x/crypto; version v0.57.0 --
+** golang.org/x/crypto; version v0.58.0 --
 https://go.googlesource.com/crypto
 
 ** golang.org/x/exp/constraints; version v0.0.0-20260209203927-2842357ff358 --
@@ -1383,22 +1386,22 @@ https://go.googlesource.com/exp
 ** golang.org/x/mod/semver; version v0.41.0 --
 https://go.googlesource.com/mod
 
-** golang.org/x/net; version v0.60.0 --
+** golang.org/x/net; version v0.62.0 --
 https://go.googlesource.com/net
 
 ** golang.org/x/oauth2; version v0.36.0 --
 https://go.googlesource.com/oauth2
 
-** golang.org/x/sync/errgroup; version v0.23.0 --
+** golang.org/x/sync/errgroup; version v0.24.0 --
 https://go.googlesource.com/sync
 
-** golang.org/x/sys; version v0.48.0 --
+** golang.org/x/sys; version v0.49.0 --
 https://go.googlesource.com/sys
 
-** golang.org/x/term; version v0.46.0 --
+** golang.org/x/term; version v0.47.0 --
 https://go.googlesource.com/term
 
-** golang.org/x/text; version v0.42.0 --
+** golang.org/x/text; version v0.43.0 --
 https://go.googlesource.com/text
 
 ** golang.org/x/time/rate; version v0.15.0 --
@@ -1976,7 +1979,7 @@ Copyright (c) 2017 Jaime Pillora
 https://github.com/json-iterator/go
 Copyright (c) 2016 json-iterator
 
-** github.com/klauspost/compress/zstd/internal/xxhash; version v1.19.1 --
+** github.com/klauspost/compress/zstd/internal/xxhash; version v1.20.2 --
 https://github.com/klauspost/compress
 Copyright (c) 2016 Caleb Spare
 
@@ -2199,7 +2202,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ------
 
-** go.yaml.in/yaml/v3; version v3.0.4 --
+** go.yaml.in/yaml/v3; version v3.0.5 --
 https://github.com/yaml/go-yaml
 Copyright (c) 2006-2010 Kirill Simonov
 Copyright (c) 2006-2011 Kirill Simonov
