@@ -27,7 +27,7 @@ source "${REPO_ROOT}/build/lib/release_pr.sh"
 MAIN_BRANCH="${PULL_BASE_REF:-main}"
 PR_BRANCH="prod-release-${MAIN_BRANCH}"
 DRY_RUN="${DRY_RUN:-false}"
-AUTOMATED_RELEASE_BRANCHES=(1-31 1-32 1-33 1-34 1-35 1-36)
+AUTOMATED_RELEASE_BRANCHES=(1-31 1-32 1-33 1-34 1-35 1-36 1-37)
 
 # Prints CoreDNS files, shared or owned by this branch, that changed between the dev release commit and ref.
 function changed_coredns_files() {
