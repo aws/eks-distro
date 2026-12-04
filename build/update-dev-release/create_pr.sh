@@ -27,7 +27,7 @@ source "${REPO_ROOT}/build/lib/release_pr.sh"
 MAIN_BRANCH="${PULL_BASE_REF:-main}"
 PR_BRANCH="dev-release-${MAIN_BRANCH}"
 DRY_RUN="${DRY_RUN:-false}"
-AUTOMATED_RELEASE_BRANCHES=(1-31 1-32 1-33 1-34 1-35 1-36)
+AUTOMATED_RELEASE_BRANCHES=(1-31 1-32 1-33 1-34 1-35 1-36 1-37)
 MIN_COPY_AGE_SECONDS=1800
 REQUIRED_KEY_PATTERNS=(
     'artifacts/kubernetes/v[^/]+/artifacts/kubernetes-public/[^/]+/\.go-version'
@@ -156,9 +156,8 @@ for RELEASE_BRANCH in "${AUTOMATED_RELEASE_BRANCHES[@]}"; do
     # Compare against the last built pin because a PLATFORM_VERSION change without a RELEASE bump is never built.
     DEV_COMMIT=$(release_pr::last_commit "${MAIN_REF}" "release/${RELEASE_BRANCH}/development/RELEASE")
     BUILT=$(release_pr::read_file "${DEV_COMMIT}" "${PIN_FILE}")
-    if [ -z "${BUILT}" ]; then
-        BASE=""
-    elif [[ "${BUILT}" =~ ^eks\.([0-9]+)-custom\.[0-9]+$ ]]; then
+    BUILT="${BUILT:-${PINNED}}"
+    if [[ "${BUILT}" =~ ^eks\.([0-9]+)-custom\.[0-9]+$ ]]; then
         BASE="eks.${BASH_REMATCH[1]}"
     elif [[ "${BUILT}" =~ ^eks\.[0-9]+$ ]]; then
         BASE="${BUILT}"
