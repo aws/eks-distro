@@ -39,7 +39,7 @@ REQUIRED_KEY_PATTERNS=(
 )
 
 function version_key() {
-    if [[ "$1" =~ ^eks\.([0-9]+)(-custom\.([0-9]+))?$ ]]; then
+    if [[ "$1" =~ ^eks\.([0-9]+)(-custom\.([1-9][0-9]*))?$ ]]; then
         echo "${BASH_REMATCH[1]}.${BASH_REMATCH[3]:-0}"
     fi
 }
@@ -56,7 +56,7 @@ function platform_versions() {
     prefixes=$(aws s3api list-objects-v2 --bucket "${RELEASE_PR_DEV_RELEASE_BUCKET}" \
         --prefix "kubernetes-${release_branch}/releases/" --delimiter / \
         --query "CommonPrefixes[].Prefix" --output text)
-    tr '\t' '\n' <<< "${prefixes}" | grep -oE '/eks\.[0-9]+(-custom\.[0-9]+)?/$' | tr -d / \
+    tr '\t' '\n' <<< "${prefixes}" | grep -oE '/eks\.[0-9]+(-custom\.[1-9][0-9]*)?/$' | tr -d / \
         | while read -r version; do echo "$(version_key "${version}") ${version}"; done \
         | sort -rV -k1,1 | cut -d ' ' -f 2 || true
 }
@@ -178,17 +178,20 @@ for RELEASE_BRANCH in "${AUTOMATED_RELEASE_BRANCHES[@]}"; do
         echo "Skipping ${RELEASE_BRANCH} because its last dev release used unrecognized platform version ${BUILT}"
         continue
     fi
-    BASE="${BUILT}"
 
-    NEXT=$(newest_complete_after "${RELEASE_BRANCH}" "${BASE}")
+    NEXT=$(newest_complete_after "${RELEASE_BRANCH}" "${BUILT}")
     if [ -z "${NEXT}" ]; then
-        echo "${RELEASE_BRANCH} has no complete platform version newer than ${BASE:-none}"
+        echo "${RELEASE_BRANCH} has no complete platform version newer than ${BUILT}"
+        continue
+    fi
+    if version_gt "${PINNED}" "${NEXT}"; then
+        echo "Skipping ${RELEASE_BRANCH} because main pins ${PINNED}, which is newer than ${NEXT}"
         continue
     fi
 
-    echo "${RELEASE_BRANCH} moves from ${BUILT:-none} to ${NEXT}"
+    echo "${RELEASE_BRANCH} moves from ${BUILT} to ${NEXT}"
     BRANCHES+=("${RELEASE_BRANCH}")
-    FROM_VERSIONS+=("${BUILT:-none}")
+    FROM_VERSIONS+=("${BUILT}")
     TO_VERSIONS+=("${NEXT}")
     DEV_RELEASES+=("$(( DEV_RELEASE + 1 ))")
     CHANGED_FILES+=("release/${RELEASE_BRANCH}/development/RELEASE" "${PIN_FILE}")
