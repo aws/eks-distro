@@ -29,6 +29,7 @@ PR_BRANCH="dev-release-${MAIN_BRANCH}"
 DRY_RUN="${DRY_RUN:-false}"
 AUTOMATED_RELEASE_BRANCHES=(1-31 1-32 1-33 1-34 1-35 1-36 1-37)
 MIN_COPY_AGE_SECONDS=1800
+CUSTOM_NO_RELEASE_MARKER=".no-release"
 REQUIRED_KEY_PATTERNS=(
     'artifacts/kubernetes/v[^/]+/artifacts/kubernetes-public/[^/]+/\.go-version'
     'artifacts/aws-iam-authenticator/[^/]+/\.go-version'
@@ -37,8 +38,16 @@ REQUIRED_KEY_PATTERNS=(
     'artifacts/etcd/\.go-version'
 )
 
+function version_key() {
+    if [[ "$1" =~ ^eks\.([0-9]+)(-custom\.([0-9]+))?$ ]]; then
+        echo "${BASH_REMATCH[1]}.${BASH_REMATCH[3]:-0}"
+    fi
+}
+
 function version_gt() {
-    [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -1)" == "$1" ]
+    local -r left=$(version_key "$1")
+    local -r right=$(version_key "$2")
+    [ "${left}" != "${right}" ] && [ "$(printf '%s\n%s\n' "${left}" "${right}" | sort -V | tail -1)" == "${left}" ]
 }
 
 function platform_versions() {
@@ -47,7 +56,9 @@ function platform_versions() {
     prefixes=$(aws s3api list-objects-v2 --bucket "${RELEASE_PR_DEV_RELEASE_BUCKET}" \
         --prefix "kubernetes-${release_branch}/releases/" --delimiter / \
         --query "CommonPrefixes[].Prefix" --output text)
-    tr '\t' '\n' <<< "${prefixes}" | grep -oE '/eks\.[0-9]+/$' | tr -d / | sort -rV || true
+    tr '\t' '\n' <<< "${prefixes}" | grep -oE '/eks\.[0-9]+(-custom\.[0-9]+)?/$' | tr -d / \
+        | while read -r version; do echo "$(version_key "${version}") ${version}"; done \
+        | sort -rV -k1,1 | cut -d ' ' -f 2 || true
 }
 
 function is_complete() {
@@ -57,6 +68,12 @@ function is_complete() {
     local objects
     objects=$(aws s3api list-objects-v2 --bucket "${RELEASE_PR_DEV_RELEASE_BUCKET}" --prefix "${prefix}" \
         --query "Contents[].[Key,LastModified]" --output text)
+
+    if [[ "${platform_version}" == *-custom.* ]] && grep -qE "^${prefix//./\\.}${CUSTOM_NO_RELEASE_MARKER//./\\.}\s" <<< "${objects}"; then
+        echo "${release_branch} ${platform_version} has ${CUSTOM_NO_RELEASE_MARKER} and is not released" >&2
+        echo "excluded"
+        return 0
+    fi
 
     local pattern
     for pattern in "${REQUIRED_KEY_PATTERNS[@]}"; do
@@ -157,14 +174,11 @@ for RELEASE_BRANCH in "${AUTOMATED_RELEASE_BRANCHES[@]}"; do
     DEV_COMMIT=$(release_pr::last_commit "${MAIN_REF}" "release/${RELEASE_BRANCH}/development/RELEASE")
     BUILT=$(release_pr::read_file "${DEV_COMMIT}" "${PIN_FILE}")
     BUILT="${BUILT:-${PINNED}}"
-    if [[ "${BUILT}" =~ ^eks\.([0-9]+)-custom\.[0-9]+$ ]]; then
-        BASE="eks.${BASH_REMATCH[1]}"
-    elif [[ "${BUILT}" =~ ^eks\.[0-9]+$ ]]; then
-        BASE="${BUILT}"
-    else
+    if [ -z "$(version_key "${BUILT}")" ]; then
         echo "Skipping ${RELEASE_BRANCH} because its last dev release used unrecognized platform version ${BUILT}"
         continue
     fi
+    BASE="${BUILT}"
 
     NEXT=$(newest_complete_after "${RELEASE_BRANCH}" "${BASE}")
     if [ -z "${NEXT}" ]; then
