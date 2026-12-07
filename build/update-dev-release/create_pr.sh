@@ -118,6 +118,7 @@ function checklist() {
 ### Before merging
 
 - [ ] CoreDNS GIT_TAG and patches match the internal build
+- [ ] CNI plugins patches match the internal build
 - [ ] Open ATTRIBUTION, CHECKSUMS, and go.mod PRs are merged
 
 EOF
