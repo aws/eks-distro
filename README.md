@@ -3,8 +3,6 @@
 
 | Release | Development Build Status                                                                                                                  |
 |---------|-------------------------------------------------------------------------------------------------------------------------------------------|
-| 1-29    | [![1-29](https://prow.eks.amazonaws.com/badge.svg?jobs=build-1-29-postsubmit)](https://prow.eks.amazonaws.com/?job=build-1-29-postsubmit) |
-| 1-30    | [![1-30](https://prow.eks.amazonaws.com/badge.svg?jobs=build-1-30-postsubmit)](https://prow.eks.amazonaws.com/?job=build-1-30-postsubmit) |
 | 1-31    | [![1-31](https://prow.eks.amazonaws.com/badge.svg?jobs=build-1-31-postsubmit)](https://prow.eks.amazonaws.com/?job=build-1-31-postsubmit) |
 | 1-32    | [![1-32](https://prow.eks.amazonaws.com/badge.svg?jobs=build-1-32-postsubmit)](https://prow.eks.amazonaws.com/?job=build-1-32-postsubmit) |
 | 1-33    | [![1-33](https://prow.eks.amazonaws.com/badge.svg?jobs=build-1-33-postsubmit)](https://prow.eks.amazonaws.com/?job=build-1-33-postsubmit) |
@@ -101,27 +99,15 @@ Source: https://github.com/cncf/artwork/tree/master/projects/kubernetes/certifie
 | -- | --- |---------------------------------------------------------------------------|
 | 52 | [v1-31-eks-52](https://distro.eks.amazonaws.com/kubernetes-1-31/kubernetes-1-31-eks-52.yaml) | [v1.31.14](https://github.com/kubernetes/kubernetes/release/tag/v1.31.14) |
 
-### Kubernetes 1-30
-
-| Release | Manifest | Kubernetes Version |
-| -- | --- | --- |
-| 59 | [v1-30-eks-59](https://distro.eks.amazonaws.com/kubernetes-1-30/kubernetes-1-30-eks-59.yaml) | [v1.30.14](https://github.com/kubernetes/kubernetes/release/tag/v1.30.14) |
-
-### Kubernetes 1-29
-
-| Release | Manifest | Kubernetes Version |
-| -- | --- | --- |
-| 60 | [v1-29-eks-60](https://distro.eks.amazonaws.com/kubernetes-1-29/kubernetes-1-29-eks-60.yaml) | [v1.29.15](https://github.com/kubernetes/kubernetes/release/tag/v1.29.15) |
-
-### Kubernetes 1.18 - 1.28: DEPRECATED
+### Kubernetes 1.18 - 1.30: DEPRECATED
 
 In alignment with the [Amazon EKS release calendar](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html#kubernetes-release-calendar),
-EKS Distro has discontinued support of Kubernetes v1.18 - v1.28. While there are
+EKS Distro has discontinued support of Kubernetes v1.18 - v1.30. While there are
 no plans to remove these versions' images from EKS Distro ECR, there will be no
 more updates, including security fixes, for them.
 
 **Due to the increased security risk this poses, it is HIGHLY recommended that
-users of v1.18 - v1.28 update to a supported version (v1.29+) as soon as
+users of v1.18 - v1.30 update to a supported version (v1.31+) as soon as
 possible.**
 
 ## Development
