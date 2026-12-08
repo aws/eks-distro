@@ -28,7 +28,11 @@ MAIN_BRANCH="${PULL_BASE_REF:-main}"
 PR_BRANCH="dev-release-${MAIN_BRANCH}"
 DRY_RUN="${DRY_RUN:-false}"
 AUTOMATED_RELEASE_BRANCHES=(1-31 1-32 1-33 1-34 1-35 1-36 1-37)
-MIN_COPY_AGE_SECONDS=1800
+MIN_COPY_AGE_SECONDS="${MIN_COPY_AGE_SECONDS:-1800}"
+if [[ ! "${MIN_COPY_AGE_SECONDS}" =~ ^[0-9]+$ ]]; then
+    echo "ERROR: MIN_COPY_AGE_SECONDS must be a non-negative integer, got '${MIN_COPY_AGE_SECONDS}'" >&2
+    exit 1
+fi
 CUSTOM_NO_RELEASE_MARKER=".no-release"
 REQUIRED_KEY_PATTERNS=(
     'artifacts/kubernetes/v[^/]+/artifacts/kubernetes-public/[^/]+/\.go-version'
