@@ -11,6 +11,8 @@ ARTIFACT_BUCKET?=my-s3-bucket
 AWS_ACCOUNT_ID?=$(shell aws sts get-caller-identity --query Account --output text)
 AWS_REGION?=us-west-2
 IMAGE_REPO?=$(if $(AWS_ACCOUNT_ID),$(AWS_ACCOUNT_ID).dkr.ecr.$(AWS_REGION).amazonaws.com,localhost:5000)
+PRIVATE_ECR_REG?=316434458148.dkr.ecr.us-west-2.amazonaws.com
+export PRIVATE_ECR_REG
 RELEASE_AWS_PROFILE?=default
 
 RELEASE_GIT_TAG?=v$(RELEASE_BRANCH)-eks-$(PROD_RELEASE)
@@ -32,9 +34,13 @@ TARGET=$(DEFAULT_GOAL)
 endif
 
 .PHONY: setup
-setup:
+setup: login-ecr-private
 	development/ecr/ecr-command.sh install-ecr-public
 	development/ecr/ecr-command.sh login-ecr-public
+
+.PHONY: login-ecr-private
+login-ecr-private:
+	development/ecr/ecr-command.sh login-ecr-private $(PRIVATE_ECR_REG)
 
 # For components which build the same versions across multiple kube versions
 # we use the first version which has the same git_tag as the current project build
@@ -74,7 +80,7 @@ postsubmit-build: setup
 		--rebuild-all=${REBUILD_ALL}
 
 .PHONY: kops
-kops: export UBUNTU_RELEASE=jammy-22.04
+kops: export UBUNTU_RELEASE=noble-24.04
 kops: $(if $(CODEBUILD_BUILD_ID),kops-codebuild,kops-prow)
 
 .PHONY: kops-codebuild
@@ -96,16 +102,10 @@ kops-amd: kops-prereqs
 .PHONY: kops-arm
 kops-arm: export NODE_INSTANCE_TYPE=t4g.xlarge
 kops-arm: export NODE_ARCHITECTURE=arm64
-kops-arm: export UBUNTU_RELEASE=jammy-22.04
+kops-arm: export UBUNTU_RELEASE=noble-24.04
 kops-arm: kops-prereqs
 	export IPV6=true; \
 	sleep 5m; \
-	RELEASE=$(RELEASE) $(KOPS_ENTRYPOINT);
-
-.PHONY: kops-arm-ubuntu-22
-kops-arm-ubuntu-22: export UBUNTU_RELEASE=jammy-22.04
-kops-arm-ubuntu-22: kops-prereqs
-	sleep 10m; \
 	RELEASE=$(RELEASE) $(KOPS_ENTRYPOINT);
 
 .PHONY: kops-prereqs
@@ -212,7 +212,7 @@ internal-build-files-project-%:
 	for release_branch in $(SUPPORTED_RELEASE_BRANCHES); do RELEASE_BRANCH=$$release_branch PUSH_IMAGES="false" $(MAKE) -C $(PROJECT_PATH) update-internal-build-files; done
 
 .PHONY: internal-build-files
-internal-build-files: $(addprefix internal-build-files-project-, $(INTERNALLY_BUILT_PROJECTS))
+internal-build-files: login-ecr-private $(addprefix internal-build-files-project-, $(INTERNALLY_BUILT_PROJECTS))
 	INTERNALLY_BUILT_PROJECTS="$(INTERNALLY_BUILT_PROJECTS)" build/update-attribution-files/create_pr.sh internal-builds
 
 .PHONY: add-generated-help-block-project-%

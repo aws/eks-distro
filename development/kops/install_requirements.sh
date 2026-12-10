@@ -45,7 +45,11 @@ if ! command -v kubectl &>/dev/null; then
 			exit 1
 		fi
 		set -x
-		curl -A "${USERAGENT}" -sSL "${ARTIFACT_URL}/kubernetes/${KUBECTL_VERSION}/bin/${OS}/${ARCH}/kubectl" -o ${KUBECTL_PATH}
+		KUBECTL_URL="${ARTIFACT_DOWNLOAD_URL}/kubernetes/${KUBECTL_VERSION}/bin/${OS}/${ARCH}/kubectl"
+		if [ "${JOB_TYPE:-}" == "presubmit" ] && [ "${RELEASE}" == "0" ]; then
+			KUBECTL_URL="https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/${OS}/${ARCH}/kubectl"
+		fi
+		read_artifact "${KUBECTL_URL}" > ${KUBECTL_PATH}
 		chmod +x ${KUBECTL_PATH}
 		set +x
 	done

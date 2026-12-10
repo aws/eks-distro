@@ -23,7 +23,10 @@ DRY_RUN="${5:-false}"
 
 BASE_DIRECTORY=$(git rev-parse --show-toplevel)
 
-PUBLIC_READ='--acl public-read'
+PUBLIC_READ=''
+if [ "${RELEASE_ENVIRONMENT:-development}" = "production" ]; then
+  PUBLIC_READ='--acl public-read'
+fi
 
 cd ${BASE_DIRECTORY}
 PREFIX_DIR=kubernetes-${RELEASE_BRANCH}

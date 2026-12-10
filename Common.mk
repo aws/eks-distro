@@ -9,7 +9,7 @@ RELEASE_BRANCH?=$(shell cat $(BASE_DIRECTORY)/release/DEFAULT_RELEASE_BRANCH)
 RELEASE_ENVIRONMENT?=development
 RELEASE?=$(shell cat $(BASE_DIRECTORY)/release/$(RELEASE_BRANCH)/$(RELEASE_ENVIRONMENT)/RELEASE)
 PROD_ECR_REG?=public.ecr.aws/eks-distro
-DEV_ECR_REG?=public.ecr.aws/h1r8a7l5
+PRIVATE_ECR_REG?=316434458148.dkr.ecr.us-west-2.amazonaws.com
 
 GIT_HASH=eks-$(RELEASE_BRANCH)-$(RELEASE)
 
@@ -155,12 +155,12 @@ IMAGE_USERADD_USER_NAME?=
 # It uses the oldest, because that's the one that should be built first during the release and so be available
 # for the other release branches as a layer cache when they build the project in question. 
 # - latest tag from repo, if there the latest prod image cache matches what we are about to build, that should take precedent
-# - latest tag from dev repo
+# - latest tag from private dev repo
 
 COMMA=,
 
 # $1 - release branch
-CACHE_IMPORT_IMAGES=$(foreach reg,$(PROD_ECR_REG) $(DEV_ECR_REG),type=registry$(COMMA)ref=$(reg)/$(call IF_OVERRIDE_VARIABLE,$(IMAGE_COMPONENT_VARIABLE),$(IMAGE_COMPONENT)):$(GIT_TAG)-eks-$(1)-latest)
+CACHE_IMPORT_IMAGES=$(foreach reg,$(PROD_ECR_REG) $(PRIVATE_ECR_REG),type=registry$(COMMA)ref=$(reg)/$(call IF_OVERRIDE_VARIABLE,$(IMAGE_COMPONENT_VARIABLE),$(IMAGE_COMPONENT)):$(GIT_TAG)-eks-$(1)-latest)
 
 OLDEST_BRANCH_WITH_SAME_GIT_TAG=$(firstword $(foreach branch,$(SUPPORTED_K8S_VERSIONS),$(if $(filter $(GIT_TAG),$(shell cat ./$(branch)/GIT_TAG)),$(branch))))
 
