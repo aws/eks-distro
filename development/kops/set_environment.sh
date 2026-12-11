@@ -22,19 +22,10 @@ export RELEASE=${RELEASE:-${DEFAULT_RELEASE}}
 export ARTIFACT_BASE_URL="https://distro.eks.amazonaws.com"
 export NODE_INSTANCE_TYPE=${NODE_INSTANCE_TYPE:-t3.xlarge}
 export NODE_ARCHITECTURE=${NODE_ARCHITECTURE:-amd64}
-export UBUNTU_RELEASE=${UBUNTU_RELEASE:-jammy-22.04}
+export UBUNTU_RELEASE=${UBUNTU_RELEASE:-noble-24.04}
 export IPV6=${IPV6:-false}
 
-KUBERNETES_VERSION=$(cat ../../projects/kubernetes/kubernetes/${RELEASE_BRANCH}/GIT_TAG)
-if [[ "${KUBERNETES_VERSION}" =~ ^v1\.3[6-9](\.|$) ]]; then
-  # For Kubernetes 1.36+ use kops 1.35.0 (containerd 2.x support)
-  export KOPS_VERSION="1.35.0"
-elif [[ "${KUBERNETES_VERSION}" =~ ^v1\.3[4-5](\.|$) ]]; then
-  # For Kubernetes 1.34-1.35 use kops 1.32.1
-  export KOPS_VERSION="1.32.1"
-else
-  export KOPS_VERSION="1.29.2"
-fi
+export KOPS_VERSION="1.37.0"
 
 # Check for the occasion the release branch version is newer than the most recent release of KOPS
 if [[ ${RELEASE_BRANCH#*-} > ${KOPS_VERSION#*.} ]]; then
@@ -43,7 +34,18 @@ fi
 
 if [ -n "$ARTIFACT_BUCKET" ]; then
   export ARTIFACT_BASE_URL="https://$ARTIFACT_BUCKET.s3.amazonaws.com"
+  export ARTIFACT_DOWNLOAD_BASE_URL="s3://$ARTIFACT_BUCKET"
+  export KOPS_FILE_REPOSITORY="s3://$ARTIFACT_BUCKET"
 fi
+
+function read_artifact() {
+  local -r url="$1"
+  if [[ "${url}" == s3://* ]]; then
+    aws s3 cp "${url}" -
+  else
+    curl -A "${USERAGENT:-}" -sSL "${url}"
+  fi
+}
 
 if [ "${PREFLIGHT_CHECK_PASSED:-false}" != "true" ]; then
   PREFLIGHT_CHECK_PASSED=true
@@ -92,10 +94,11 @@ export PREFLIGHT_CHECK_PASSED
 export KUBERNETES_VERSION=$(cat ../../projects/kubernetes/kubernetes/${RELEASE_BRANCH}/GIT_TAG)
 export IMAGE_REPO=${IMAGE_REPO:-public.ecr.aws/eks-distro}
 export ARTIFACT_URL=${ARTIFACT_URL:-$ARTIFACT_BASE_URL/kubernetes-${RELEASE_BRANCH}/releases/${RELEASE}/artifacts}
+export ARTIFACT_DOWNLOAD_URL=${ARTIFACT_DOWNLOAD_URL:-${ARTIFACT_DOWNLOAD_BASE_URL:-$ARTIFACT_BASE_URL}/kubernetes-${RELEASE_BRANCH}/releases/${RELEASE}/artifacts}
 export CNI_VERSION=$(cat ../../projects/containernetworking/plugins/${RELEASE_BRANCH}/GIT_TAG)
-export CNI_VERSION_URL=${ARTIFACT_URL}/plugins/${CNI_VERSION}/cni-plugins-linux-${NODE_ARCHITECTURE}-${CNI_VERSION}.tar.gz
-export CNI_ASSET_HASH_STRING=${CNI_ASSET_HASH_STRING:-sha256:$(curl -s ${CNI_VERSION_URL}.sha256 | cut -f1 -d' ')}
-export KOPS_BASE_URL=https://eks-d-postsubmit-artifacts.s3.amazonaws.com/kops/$KOPS_VERSION
+export CNI_VERSION_URL=${ARTIFACT_DOWNLOAD_URL}/plugins/${CNI_VERSION}/cni-plugins-linux-${NODE_ARCHITECTURE}-${CNI_VERSION}.tar.gz
+export CNI_ASSET_HASH_STRING=${CNI_ASSET_HASH_STRING:-sha256:$(read_artifact "${CNI_VERSION_URL}.sha256" | cut -f1 -d' ')}
+export KOPS_BASE_URL=s3://eks-d-postsubmit-artifacts/kops/$KOPS_VERSION
 export KOPS=bin/kops
 mkdir -p bin
 export PATH=$(pwd)/bin:${PATH}

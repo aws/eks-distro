@@ -33,4 +33,5 @@ cp -r /$HOME/.docker ${BASE_DIRECTORY}
 export DOCKER_CONFIG=${BASE_DIRECTORY}/.docker
 ${BASE_DIRECTORY}/development/ecr/ecr-command.sh install-ecr-public
 ${BASE_DIRECTORY}/development/ecr/ecr-command.sh login-ecr-public
+make login-ecr-private
 make release ${*}

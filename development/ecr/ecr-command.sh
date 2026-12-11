@@ -42,29 +42,50 @@ function create_ecr_public_policy {
       file://ecr-public-policy.json
 }
 
+function docker_login_with_token {
+    local -r registry="${1?First argument is registry host}"
+    local -r token="${2?Second argument is base64 encoded AWS:password token}"
+
+    DOCKER_CONFIG=${DOCKER_CONFIG:-${HOME}/.docker}
+    if command -v docker &> /dev/null && docker info > /dev/null 2>&1; then
+        echo "${token}" | \
+            base64 --decode | \
+            cut -d: -f2 | \
+            docker login -u AWS --password-stdin "https://${registry}"
+    else
+        mkdir -p "${DOCKER_CONFIG}"
+        if [ ! -f "${DOCKER_CONFIG}/config.json" ]; then
+            echo '{}' > "${DOCKER_CONFIG}/config.json"
+        fi
+        # Gross, abominable hack until ecr-credential-helper supports public ECR
+        # See https://github.com/awslabs/amazon-ecr-credential-helper/issues/248
+        jq --arg REGISTRY "${registry}" --arg TOKEN "${token}" '.auths[$REGISTRY].auth = $TOKEN' \
+            "${DOCKER_CONFIG}/config.json" > "${DOCKER_CONFIG}/config.json.new"
+        cp "${DOCKER_CONFIG}/config.json.new" "${DOCKER_CONFIG}/config.json"
+    fi
+}
+
 function login_ecr_public {
     # Token expires after 12 hours
     TOKEN=$(aws --region us-east-1 ecr-public get-authorization-token \
         --output=text \
         --query 'authorizationData.authorizationToken')
 
-    DOCKER_CONFIG=${DOCKER_CONFIG:-"~/.docker"}
-    if command -v docker &> /dev/null && docker info > /dev/null 2>&1; then
-        echo $TOKEN | \
-            base64 --decode | \
-            cut -d: -f2 | \
-            docker login -u AWS --password-stdin https://public.ecr.aws
-    else
-        mkdir -p $DOCKER_CONFIG
-        if [ ! -f $DOCKER_CONFIG/config.json ]; then
-            echo '{}' > $DOCKER_CONFIG/config.json
-        fi
-        # Gross, abominable hack until ecr-credential-helper supports public ECR
-        # See https://github.com/awslabs/amazon-ecr-credential-helper/issues/248
-        cat $DOCKER_CONFIG/config.json | \
-            jq --arg TOKEN $TOKEN '.auths."public.ecr.aws".auth = $TOKEN' > $DOCKER_CONFIG/config.json.new
-        cp $DOCKER_CONFIG/config.json.new $DOCKER_CONFIG/config.json
-    fi
+    docker_login_with_token public.ecr.aws "${TOKEN}"
+}
+
+function login_ecr_private {
+    local -r registry="${1?First argument is private ECR registry host, for example 123456789012.dkr.ecr.us-west-2.amazonaws.com}"
+    local -r account_id="$(echo "${registry}" | cut -d. -f1)"
+    local -r region="$(echo "${registry}" | cut -d. -f4)"
+
+    # Token expires after 12 hours
+    TOKEN=$(aws --region "${region}" ecr get-authorization-token \
+        --registry-ids "${account_id}" \
+        --output=text \
+        --query 'authorizationData[0].authorizationToken')
+
+    docker_login_with_token "${registry}" "${TOKEN}"
 }
 
 function create_private_repository {
@@ -203,6 +224,9 @@ login-ecr-public)
   export AWS_DEFAULT_REGION=us-east-1
   export AWS_REGION=us-east-1
   login_ecr_public
+  ;;
+login-ecr-private)
+  login_ecr_private "${1}"
   ;;
 create-public-repository)
   export AWS_DEFAULT_REGION=us-east-1

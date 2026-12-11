@@ -159,12 +159,13 @@ function get_project_version(){
 }
 
 # Get latest ubuntu ami based on desired release and arch
-UBUNTU_AMI=$(aws ec2 describe-images --owners 099720109477 --filters "Name=name,Values=ubuntu/images/hvm-ssd/ubuntu-$UBUNTU_RELEASE-$NODE_ARCHITECTURE-server-*" --query 'sort_by(Images, &CreationDate)[-1].[Name]' --output text)
+UBUNTU_AMI=$(aws ec2 describe-images --owners 099720109477 --filters "Name=name,Values=ubuntu/images/hvm-ssd*/ubuntu-$UBUNTU_RELEASE-$NODE_ARCHITECTURE-server-*" --query 'sort_by(Images, &CreationDate)[-1].[Name]' --output text)
 
 echo "Creating ./${KOPS_CLUSTER_NAME}/values.yaml"
 
 cat << EOF > ./${KOPS_CLUSTER_NAME}/values.yaml
 kubernetesVersion: ${ARTIFACT_URL}/kubernetes/${KUBERNETES_VERSION}
+fileRepository: ${KOPS_FILE_REPOSITORY:-}
 clusterName: $KOPS_CLUSTER_NAME
 configBase: $KOPS_STATE_STORE/$KOPS_CLUSTER_NAME
 awsRegion: $AWS_DEFAULT_REGION

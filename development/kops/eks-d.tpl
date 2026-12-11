@@ -5,6 +5,10 @@ metadata:
 spec:
   api:
     dns: {}
+  {{- if .fileRepository }}
+  assets:
+    fileRepository: {{ .fileRepository }}
+  {{- end }}
   authorization:
     rbac: {}
   channel: stable  

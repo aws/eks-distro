@@ -35,6 +35,8 @@ then
     exit 0
 fi
 
+${BASE_DIRECTORY}/release/check_platform_version_pins.sh "${RELEASE_BRANCH}" || exit 1
+
 cat << EOF > awscliconfig
 [default]
 output=json
@@ -55,4 +57,6 @@ cp -r /$HOME/.docker ${BASE_DIRECTORY}
 export DOCKER_CONFIG=${BASE_DIRECTORY}/.docker
 ${BASE_DIRECTORY}/development/ecr/ecr-command.sh install-ecr-public
 ${BASE_DIRECTORY}/development/ecr/ecr-command.sh login-ecr-public
+# Log in with the pod role because ArtifactDeploymentRole may lack ecr:GetAuthorizationToken.
+AWS_PROFILE=default make login-ecr-private
 make release ${*}
