@@ -25,9 +25,8 @@ mkdir -p ${BASEDIR}/bin
 if [ ! -x ${KOPS} ]; then
 	echo "Determine kops version"
 	echo "Download kops"
-	KOPS_URL="https://eks-d-postsubmit-artifacts.s3.us-west-2.amazonaws.com/kops/${KOPS_VERSION}/${OS}/${ARCH}/kops"
 	set -x
-	curl -A "${USERAGENT}" -L -o ${KOPS} "${KOPS_URL}"
+	read_artifact "${KOPS_BASE_URL}/${OS}/${ARCH}/kops" > ${KOPS}
 	chmod 755 ${KOPS}
 	set +x
 fi
