@@ -164,7 +164,7 @@ UBUNTU_AMI=$(aws ec2 describe-images --owners 099720109477 --filters "Name=name,
 echo "Creating ./${KOPS_CLUSTER_NAME}/values.yaml"
 
 cat << EOF > ./${KOPS_CLUSTER_NAME}/values.yaml
-kubernetesVersion: ${ARTIFACT_URL}/kubernetes/${KUBERNETES_VERSION}
+kubernetesVersion: ${ARTIFACT_DOWNLOAD_URL}/kubernetes/${KUBERNETES_VERSION}
 fileRepository: ${KOPS_FILE_REPOSITORY:-}
 clusterName: $KOPS_CLUSTER_NAME
 configBase: $KOPS_STATE_STORE/$KOPS_CLUSTER_NAME
