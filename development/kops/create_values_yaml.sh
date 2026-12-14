@@ -95,6 +95,15 @@ function get_container_yaml() {
     tag: ${VERSION}-eks-${RELEASE_BRANCH}-${RELEASE}"
 }
 
+function get_pause_yaml() {
+    if [[ -n "${KOPS_FILE_REPOSITORY:-}" ]]; then
+        echo "    repository: public.ecr.aws/eks-distro/kubernetes/pause
+    tag: $(cat ${BASEDIR}/../../projects/kubernetes/kubernetes/${RELEASE_BRANCH}/PAUSE_TAG)"
+    else
+        get_container_yaml kubernetes/pause $RELEASE
+    fi
+}
+
 function get_project_version(){
     REPOSITORY_NAME="${1}"
     if [[ $REPOSITORY_NAME == "kubernetes/kube-proxy" ]]; then
@@ -181,7 +190,7 @@ architecture: $NODE_ARCHITECTURE
 ubuntuAmi: $UBUNTU_AMI
 ipv6: $IPV6
 pause:
-$(get_container_yaml kubernetes/pause $RELEASE)
+$(get_pause_yaml)
 kube_apiserver:
 $(get_container_yaml kubernetes/kube-apiserver $RELEASE)
 kube_controller_manager:
