@@ -20,6 +20,10 @@ cd "$BASEDIR"
 source ./set_environment.sh
 $PREFLIGHT_CHECK_PASSED || exit 1
 ./install_requirements.sh
+if [[ -n "${KOPS_FILE_REPOSITORY:-}" && "${ARTIFACT_DOWNLOAD_URL}" == "${KOPS_FILE_REPOSITORY}"/* ]]; then
+	source ./serve_docker_tags.sh
+	trap 'kill "${DOCKER_TAG_SERVER_PID}" || true' EXIT
+fi
 ./create_values_yaml.sh
 ./create_configuration.sh
 ./create_cluster.sh

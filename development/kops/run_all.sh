@@ -18,6 +18,7 @@ BASEDIR=$(dirname "$0")
 cd ${BASEDIR}
 
 function cleanup() {
+	if [ -n "${DOCKER_TAG_SERVER_PID:-}" ]; then kill "${DOCKER_TAG_SERVER_PID}" || true; fi
 	echo 'Deleting...'
 	./gather_logs.sh || true
 	./delete_cluster.sh
@@ -57,6 +58,9 @@ if [[ "${KOPS_STATE_STORE}" != "" ]]; then
 	done
 fi
 trap cleanup_and_error SIGINT SIGTERM ERR
+if [[ -n "${KOPS_FILE_REPOSITORY:-}" && "${ARTIFACT_DOWNLOAD_URL}" == "${KOPS_FILE_REPOSITORY}"/* ]]; then
+	source ./serve_docker_tags.sh
+fi
 ./create_values_yaml.sh
 ./create_configuration.sh
 ./create_cluster.sh
