@@ -118,6 +118,9 @@ Machine Images), but it does use the EKS Optimized AMI. See the project
 repository for the [EKS Optimized AMI](https://github.com/awslabs/amazon-eks-ami)
 if you are interested in the AL2 container runtime kernel version.
 
+#### EKS-D 1.38 Version Dependencies
+* [v1-38-eks-1](releases/1-38/1/index.md) (December 14, 2026)
+
 #### EKS-D 1.37 Version Dependencies
 * [v1-37-eks-6](releases/1-37/6/index.md) (December 08, 2026)
 * [v1-37-eks-5](releases/1-37/5/index.md) (November 25, 2026)
