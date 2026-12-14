@@ -55,4 +55,9 @@ function scp() {
 }
 export -f scp
 
+mkdir -p "${ARTIFACTS}"
+kubectl --context "${KOPS_CLUSTER_NAME}" --request-timeout=10s get pods -A -o wide > "${ARTIFACTS}/pods.txt" 2>&1 || true
+kubectl --context "${KOPS_CLUSTER_NAME}" --request-timeout=10s get events -A --sort-by=.lastTimestamp > "${ARTIFACTS}/events.txt" 2>&1 || true
+kubectl --context "${KOPS_CLUSTER_NAME}" --request-timeout=10s describe pods -n kube-system > "${ARTIFACTS}/kube-system-pods.txt" 2>&1 || true
+
 source ./log-dump/log-dump.sh $ARTIFACTS

@@ -39,12 +39,16 @@ function get_container_yaml() {
 
     if  [[ $REPOSITORY_NAME == "kubernetes-sigs/metrics-server" ]]; then
        
+        METRICS_SERVER_REPO="${IMAGE_REPO}"
+        if [[ -n "${KOPS_FILE_REPOSITORY:-}" ]]; then
+            METRICS_SERVER_REPO="public.ecr.aws/eks-distro"
+        fi
         if [[ "${RELEASE_BRANCH#1-}" -gt 32 ]]; then
             # For releases above 1-32, force metrics-server to use the 1-32 image
-            echo "    repository: ${IMAGE_REPO}/${REPOSITORY_NAME}
+            echo "    repository: ${METRICS_SERVER_REPO}/${REPOSITORY_NAME}
     tag: ${VERSION}-eks-1-32-latest"
         else
-            echo "    repository: ${IMAGE_REPO}/${REPOSITORY_NAME}
+            echo "    repository: ${METRICS_SERVER_REPO}/${REPOSITORY_NAME}
     tag: ${VERSION}-eks-${RELEASE_BRANCH}-latest"
         fi
         return
@@ -98,7 +102,7 @@ function get_container_yaml() {
 function get_pause_yaml() {
     if [[ -n "${KOPS_FILE_REPOSITORY:-}" ]]; then
         echo "    repository: public.ecr.aws/eks-distro/kubernetes/pause
-    tag: $(cat ${BASEDIR}/../../projects/kubernetes/kubernetes/${RELEASE_BRANCH}/PAUSE_TAG)"
+    tag: \"$(cat ${BASEDIR}/../../projects/kubernetes/kubernetes/${RELEASE_BRANCH}/PAUSE_TAG)\""
     else
         get_container_yaml kubernetes/pause $RELEASE
     fi

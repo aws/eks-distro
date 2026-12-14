@@ -138,7 +138,7 @@ func main() {
 					projects[projectPath].changed = true
 				}
 			}
-			r := regexp.MustCompile("^Makefile$|^Common.mk$|cmd/main_postsubmit.go|EKS_DISTRO_.*_TAG_FILE|^release/.*|^build/lib/.*")
+			r := regexp.MustCompile("^Makefile$|^Common.mk$|cmd/main_postsubmit.go|EKS_DISTRO_.*_TAG_FILE|^release/.*|^build/lib/.*|^development/kops/.*")
 			if r.MatchString(file) {
 				allChanged = true
 			}
