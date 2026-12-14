@@ -22,7 +22,7 @@ $PREFLIGHT_CHECK_PASSED || exit 1
 
 function retry {
   local n=1
-  local max=120
+  local max=100
   local delay=5
   while true; do
     "$@" && break || {
@@ -38,7 +38,7 @@ function retry {
 }
 
 function k {
-    retry kubectl --context $KOPS_CLUSTER_NAME "$@"
+    retry kubectl --context $KOPS_CLUSTER_NAME --request-timeout=10s "$@"
 }
 
 # Add IAM configmap
