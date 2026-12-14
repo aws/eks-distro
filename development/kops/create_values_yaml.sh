@@ -161,10 +161,15 @@ function get_project_version(){
 # Get latest ubuntu ami based on desired release and arch
 UBUNTU_AMI=$(aws ec2 describe-images --owners 099720109477 --filters "Name=name,Values=ubuntu/images/hvm-ssd*/ubuntu-$UBUNTU_RELEASE-$NODE_ARCHITECTURE-server-*" --query 'sort_by(Images, &CreationDate)[-1].[Name]' --output text)
 
+if [[ -n "${KOPS_FILE_REPOSITORY:-}" && "${ARTIFACT_DOWNLOAD_URL}" == "${KOPS_FILE_REPOSITORY}"/* && -z "${KOPS_KUBERNETES_URL:-}" ]]; then
+    echo "KOPS_KUBERNETES_URL is not set; source serve_docker_tags.sh first"
+    exit 1
+fi
+
 echo "Creating ./${KOPS_CLUSTER_NAME}/values.yaml"
 
 cat << EOF > ./${KOPS_CLUSTER_NAME}/values.yaml
-kubernetesVersion: ${ARTIFACT_DOWNLOAD_URL}/kubernetes/${KUBERNETES_VERSION}
+kubernetesVersion: ${KOPS_KUBERNETES_URL:-${ARTIFACT_URL}/kubernetes/${KUBERNETES_VERSION}}
 fileRepository: ${KOPS_FILE_REPOSITORY:-}
 clusterName: $KOPS_CLUSTER_NAME
 configBase: $KOPS_STATE_STORE/$KOPS_CLUSTER_NAME
