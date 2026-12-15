@@ -68,7 +68,7 @@ https://github.com/coreos/go-semver
 ** github.com/coreos/go-systemd/v22; version v22.7.0 --
 https://github.com/coreos/go-systemd/v22
 
-** github.com/go-logr/logr; version v1.4.3 --
+** github.com/go-logr/logr; version v1.4.4 --
 https://github.com/go-logr/logr
 
 ** github.com/go-logr/stdr; version v1.2.2 --
@@ -116,8 +116,8 @@ https://github.com/go-openapi/swag/typeutils
 ** github.com/go-openapi/swag/yamlutils; version v0.27.1 --
 https://github.com/go-openapi/swag/yamlutils
 
-** github.com/google/cel-go; version v0.30.0 --
-https://github.com/google/cel-go
+** github.com/cel-expr/cel-go; version v0.31.0 --
+https://github.com/cel-expr/cel-go
 
 ** github.com/google/gnostic-models; version v0.7.0 --
 https://github.com/google/gnostic-models
@@ -173,37 +173,37 @@ https://github.com/open-telemetry/opentelemetry-go-contrib
 ** go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp; version v0.69.0 --
 https://github.com/open-telemetry/opentelemetry-go-contrib
 
-** go.opentelemetry.io/otel; version v1.44.0 --
+** go.opentelemetry.io/otel; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/exporters/otlp/otlptrace; version v1.44.0 --
+** go.opentelemetry.io/otel/exporters/otlp/otlptrace; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc; version v1.44.0 --
+** go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/metric; version v1.44.0 --
+** go.opentelemetry.io/otel/metric; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/sdk; version v1.44.0 --
+** go.opentelemetry.io/otel/sdk; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/trace; version v1.44.0 --
+** go.opentelemetry.io/otel/trace; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/proto/otlp; version v1.10.0 --
+** go.opentelemetry.io/proto/otlp; version v1.11.0 --
 https://github.com/open-telemetry/opentelemetry-proto-go
 
 ** go.yaml.in/yaml/v2; version v2.4.4 --
 https://github.com/yaml/go-yaml
 
-** google.golang.org/genproto/googleapis/api; version v0.0.0-20260526163538-3dc84a4a5aaa --
+** google.golang.org/genproto/googleapis/api; version v0.0.0-20260803160001-6ac0973c030d --
 https://github.com/googleapis/go-genproto
 
-** google.golang.org/genproto/googleapis/rpc; version v0.0.0-20260526163538-3dc84a4a5aaa --
+** google.golang.org/genproto/googleapis/rpc; version v0.0.0-20260803160001-6ac0973c030d --
 https://github.com/googleapis/go-genproto
 
-** google.golang.org/grpc; version v1.82.1 --
+** google.golang.org/grpc; version v1.83.2 --
 https://github.com/grpc/grpc-go
 
 ** k8s.io/api; version v0.37.0 --
@@ -221,7 +221,7 @@ https://github.com/kubernetes/client-go
 ** k8s.io/cloud-provider; version v0.37.0 --
 https://github.com/kubernetes/cloud-provider
 
-** k8s.io/cloud-provider-aws; version v1.37.0 --
+** k8s.io/cloud-provider-aws; version v1.37.1 --
 https://github.com/kubernetes/cloud-provider-aws
 
 ** k8s.io/component-base; version v0.37.0 --
@@ -1066,34 +1066,34 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** golang.org/go; version go1.26.10 --
+** golang.org/go; version go1.27.4 --
 https://github.com/golang/go
 
-** golang.org/x/crypto; version v0.54.0 --
+** golang.org/x/crypto; version v0.58.0 --
 https://go.googlesource.com/crypto
 
-** golang.org/x/exp/slices; version v0.0.0-20260410095643-746e56fc9e2f --
+** golang.org/x/exp/slices; version v0.0.0-20261014143641-f0251eb4aa3e --
 https://go.googlesource.com/exp
 
-** golang.org/x/net; version v0.57.0 --
+** golang.org/x/net; version v0.62.0 --
 https://go.googlesource.com/net
 
-** golang.org/x/oauth2; version v0.36.0 --
+** golang.org/x/oauth2; version v0.37.0 --
 https://go.googlesource.com/oauth2
 
-** golang.org/x/sync; version v0.22.0 --
+** golang.org/x/sync; version v0.24.0 --
 https://go.googlesource.com/sync
 
-** golang.org/x/sys/unix; version v0.47.0 --
+** golang.org/x/sys/unix; version v0.49.0 --
 https://go.googlesource.com/sys
 
-** golang.org/x/term; version v0.45.0 --
+** golang.org/x/term; version v0.47.0 --
 https://go.googlesource.com/term
 
-** golang.org/x/text; version v0.40.0 --
+** golang.org/x/text; version v0.43.0 --
 https://go.googlesource.com/text
 
-** golang.org/x/time/rate; version v0.15.0 --
+** golang.org/x/time/rate; version v0.16.0 --
 https://go.googlesource.com/time
 
 Copyright 2009 The Go Authors.
@@ -1128,7 +1128,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ------
 
 ** google.golang.org/protobuf; version v1.36.12-0.20260120151049-f2248ac996af --
-https://go.googlesource.com/protobuf
+https://github.com/protocolbuffers/protobuf-go
 
 Copyright (c) 2018 The Go Authors. All rights reserved.
 

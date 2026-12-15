@@ -1,7 +1,7 @@
 
 
 
-* For github.com/coreos/go-oidc see also this required NOTICE:
+* For github.com/coreos/go-oidc/v3/oidc see also this required NOTICE:
 CoreOS Project
 Copyright 2014 CoreOS, Inc
 
@@ -241,7 +241,7 @@ Submitted on behalf of a third-party: @disconnect3d (Disconnect3d)
 
 ------
 
-** github.com/godbus/dbus/v5; version v5.2.2 --
+** github.com/godbus/dbus/v5; version v5.2.4 --
 https://github.com/godbus/dbus/v5
 
 Copyright (c) 2013, Georg Reinke (<guelfey at gmail dot com>), Google
@@ -373,7 +373,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/chai2010/gettext-go; version v1.0.2 --
+** github.com/chai2010/gettext-go; version v1.0.3 --
 https://github.com/chai2010/gettext-go
 
 Copyright 2013 ChaiShushan <chaishushan{AT}gmail.com>. All rights reserved.
@@ -435,6 +435,43 @@ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
 ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+------
+
+** github.com/go-jose/go-jose/v4/json; version v4.1.9 --
+https://github.com/go-jose/go-jose/v4
+
+** k8s.io/utils/internal/third_party/forked/golang; version v0.0.0-20260626114624-be93311217bd --
+https://github.com/kubernetes/utils
+
+Copyright (c) 2012 The Go Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 ------
@@ -582,13 +619,13 @@ https://github.com/liggitt/tabwriter
 ** github.com/moby/spdystream/spdy; version v0.5.1 --
 https://github.com/moby/spdystream
 
-** k8s.io/apimachinery/third_party/forked/golang; version v1.37.1 --
+** k8s.io/apimachinery/third_party/forked/golang; version v1.38.0-rc.0 --
 https://github.com/kubernetes/apimachinery
 
-** k8s.io/client-go/third_party/forked/golang/template; version v1.37.1 --
+** k8s.io/client-go/third_party/forked/golang/template; version v1.38.0-rc.0 --
 https://github.com/kubernetes/client-go
 
-** k8s.io/kubernetes/third_party/forked/golang/expansion; version v1.37.1 --
+** k8s.io/kubernetes/third_party/forked/golang/expansion; version v1.38.0-rc.0 --
 https://github.com/kubernetes/kubernetes
 
 ** k8s.io/utils/inotify; version v0.0.0-20260626114624-be93311217bd --
@@ -733,7 +770,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/prometheus/client_golang/internal/github.com/golang/gddo/httputil; version v1.24.0 --
+** github.com/prometheus/client_golang/internal/github.com/golang/gddo/httputil; version v1.25.0 --
 https://github.com/prometheus/client_golang
 
 Copyright (c) 2013 The Go Authors. All rights reserved.
@@ -802,19 +839,19 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** golang.org/go; version go1.26.11 --
+** golang.org/go; version go1.27.4 --
 https://github.com/golang/go
 
 ** golang.org/x/crypto; version v0.58.0 --
 https://go.googlesource.com/crypto
 
-** golang.org/x/exp/slices; version v0.0.0-20260410095643-746e56fc9e2f --
+** golang.org/x/exp/slices; version v0.0.0-20260908205506-85c1c2202aba --
 https://go.googlesource.com/exp
 
 ** golang.org/x/net; version v0.62.0 --
 https://go.googlesource.com/net
 
-** golang.org/x/oauth2; version v0.36.0 --
+** golang.org/x/oauth2; version v0.37.0 --
 https://go.googlesource.com/oauth2
 
 ** golang.org/x/sync; version v0.24.0 --
@@ -829,7 +866,7 @@ https://go.googlesource.com/term
 ** golang.org/x/text; version v0.43.0 --
 https://go.googlesource.com/text
 
-** golang.org/x/time/rate; version v0.15.0 --
+** golang.org/x/time/rate; version v0.16.0 --
 https://go.googlesource.com/time
 
 ** golang.org/x/tools/container/intsets; version v0.51.0 --
@@ -866,7 +903,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** google.golang.org/protobuf; version v1.36.12-0.20260120151049-f2248ac996af --
+** google.golang.org/protobuf; version v1.36.12 --
 https://github.com/protocolbuffers/protobuf-go
 
 Copyright (c) 2018 The Go Authors. All rights reserved.
@@ -932,43 +969,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** gopkg.in/go-jose/go-jose.v2/json; version v2.6.3 --
-https://gopkg.in/go-jose/go-jose.v2
-
-** k8s.io/utils/internal/third_party/forked/golang; version v0.0.0-20260626114624-be93311217bd --
-https://github.com/kubernetes/utils
-
-Copyright (c) 2012 The Go Authors. All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
-
-   * Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-   * Redistributions in binary form must reproduce the above
-copyright notice, this list of conditions and the following disclaimer
-in the documentation and/or other materials provided with the
-distribution.
-   * Neither the name of Google Inc. nor the names of its
-contributors may be used to endorse or promote products derived from
-this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-
-------
-
 ** gopkg.in/inf.v0; version v0.9.1 --
 https://gopkg.in/inf.v0
 
@@ -1004,41 +1004,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json; version v0.0.0-20260721132016-d427ff9ee9ad --
-https://github.com/kubernetes/kube-openapi
-
-Copyright (c) 2020 The Go Authors. All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
-
-   * Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-   * Redistributions in binary form must reproduce the above
-copyright notice, this list of conditions and the following disclaimer
-in the documentation and/or other materials provided with the
-distribution.
-   * Neither the name of Google Inc. nor the names of its
-contributors may be used to endorse or promote products derived from
-this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-
-------
-
-** k8s.io/kubernetes/third_party/forked/gonum/graph; version v1.37.1 --
+** k8s.io/kubernetes/third_party/forked/gonum/graph; version v1.38.0-rc.0 --
 https://github.com/kubernetes/kubernetes
 
 Copyright ©2013 The gonum Authors. All rights reserved.
@@ -1223,7 +1189,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------
 
-** github.com/emicklei/go-restful/v3; version v3.13.0 --
+** github.com/emicklei/go-restful/v3; version v3.14.0 --
 https://github.com/emicklei/go-restful/v3
 
 Copyright (c) 2012,2013 Ernest Micklei
@@ -1304,7 +1270,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------
 
-** github.com/felixge/httpsnoop; version v1.0.4 --
+** github.com/felixge/httpsnoop; version v1.1.0 --
 https://github.com/felixge/httpsnoop
 
 Copyright (c) 2016 Felix Geisendörfer (felix@debuggable.com)
@@ -1329,7 +1295,7 @@ THE SOFTWARE.
 
 ------
 
-** github.com/fxamacker/cbor/v2; version v2.9.1 --
+** github.com/fxamacker/cbor/v2; version v2.9.4 --
 https://github.com/fxamacker/cbor/v2
 
 MIT License
@@ -1356,7 +1322,7 @@ SOFTWARE.
 
 ------
 
-** github.com/go-errors/errors; version v1.4.2 --
+** github.com/go-errors/errors; version v1.5.1 --
 https://github.com/go-errors/errors
 
 Copyright (c) 2015 Conrad Irwin <conrad@bugsnag.com>
@@ -1366,33 +1332,6 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-------
-
-** github.com/json-iterator/go; version v1.1.12 --
-https://github.com/json-iterator/go
-
-MIT License
-
-Copyright (c) 2016 json-iterator
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 
 ------
 
@@ -1438,7 +1377,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ------
 
-** github.com/mdlayher/socket; version v0.6.1 --
+** github.com/mdlayher/socket; version v0.7.0 --
 https://github.com/mdlayher/socket
 
 # MIT License
@@ -1507,8 +1446,35 @@ SOFTWARE.
 
 ------
 
-** github.com/peterbourgon/diskv; version v2.0.1+incompatible --
-https://github.com/peterbourgon/diskv
+** github.com/pandatix/go-abnf; version v0.5.5 --
+https://github.com/pandatix/go-abnf
+
+MIT License
+
+Copyright (c) 2024 Lucas TESSON - PandatiX <lucastesson@protonmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------
+
+** github.com/peterbourgon/diskv/v3; version v3.0.1 --
+https://github.com/peterbourgon/diskv/v3
 
 Copyright (c) 2011-2012 Peter Bourgon
 
@@ -1559,7 +1525,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------
 
-** github.com/sirupsen/logrus; version v1.9.4 --
+** github.com/sirupsen/logrus; version v1.10.2 --
 https://github.com/sirupsen/logrus
 
 The MIT License (MIT)
@@ -1689,7 +1655,7 @@ THE SOFTWARE.
 
 ------
 
-** go.yaml.in/yaml/v3; version v3.0.4 --
+** go.yaml.in/yaml/v3; version v3.0.5 --
 https://github.com/yaml/go-yaml
 
 This project is covered by two different licenses: MIT and Apache.
@@ -1787,7 +1753,7 @@ SOFTWARE.
 
 ------
 
-** k8s.io/client-go/third_party/forked/httpcache; version v1.37.1 --
+** k8s.io/client-go/third_party/forked/httpcache; version v1.38.0-rc.0 --
 https://github.com/kubernetes/client-go
 
 Copyright © 2012 Greg Jones (greg.jones@gmail.com)
@@ -1800,7 +1766,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
 ------
 
-** k8s.io/kube-openapi/pkg/internal/third_party/govalidator; version v0.0.0-20260721132016-d427ff9ee9ad --
+** k8s.io/kube-openapi/pkg/internal/third_party/govalidator; version v0.0.0-20261014044854-ca3452a79603 --
 https://github.com/kubernetes/kube-openapi
 
 The MIT License (MIT)
