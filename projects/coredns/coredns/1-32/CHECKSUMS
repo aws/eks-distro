@@ -1,2 +1,2 @@
-0f2972188d3e7a56f55246223cdf66d10d2a683bd8917e18b2bf5b9f45aac592  _output/1-32/bin/coredns/linux-amd64/coredns
-71f6fcf7a3739c2d451eb87673d409cace0373184d72d990ddb7347ac202ab1b  _output/1-32/bin/coredns/linux-arm64/coredns
+2541c63d7074ebbd3c9c0e8263f72c3ceaa9a8d8ddc400902af7168625968138  _output/1-32/bin/coredns/linux-amd64/coredns
+84fd12529b29871619d652873e2e4da3002734904a0e6b432d45150c951e54d5  _output/1-32/bin/coredns/linux-arm64/coredns

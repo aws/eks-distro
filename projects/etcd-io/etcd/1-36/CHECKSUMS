@@ -1,4 +1,4 @@
-e49869050faa27c0ecd4d123e726cb369b45b3f4b6da4ec540cfc53888547626  _output/1-36/bin/etcd/linux-amd64/etcd
-e8ad0e3a761d0f337037a42c22db4f28dfc12a0da89d177bb00116c43385260b  _output/1-36/bin/etcd/linux-amd64/etcdctl
-911ec7320c76fa18a4157f8b782af026669ba60db0b18da0d4c3e2db7cdc9ad0  _output/1-36/bin/etcd/linux-arm64/etcd
-2a1b714094241c4087b5b8f055d6aaa9f54e92b0d6f67efc751f9bd46eb1c816  _output/1-36/bin/etcd/linux-arm64/etcdctl
+51cf3ef18a9a45de3a452e7df2857dd9f62a4daaab55248bdf3b780e315f977b  _output/1-36/bin/etcd/linux-amd64/etcd
+385c78af3ac38f19b917fea513efb9f0713b4ad0ad57646187bd37f1bf707937  _output/1-36/bin/etcd/linux-amd64/etcdctl
+3893f097bc39ed156894a2ab7b60ec50c0c202102a12cdf4d2dd6922bbbb1bb4  _output/1-36/bin/etcd/linux-arm64/etcd
+e6d6ea2fc6286cea49201fdecc5d10db44e547d1d029fd6aba096ac0a31cee99  _output/1-36/bin/etcd/linux-arm64/etcdctl
