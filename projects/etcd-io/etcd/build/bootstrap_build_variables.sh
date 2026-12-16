@@ -24,6 +24,7 @@ PLATFORM_VERSION=$("$(git rev-parse --show-toplevel)/build/lib/resolve_platform_
 S3_PATH="${S3_PREFIX}${PLATFORM_VERSION}/artifacts/etcd"
 
 aws s3 cp "s3://${S3_BUCKET}/${S3_PATH}/.git_tag" .git_tag
+cp .git_tag .internal_git_tag
 aws s3 cp "s3://${S3_BUCKET}/${S3_PATH}/.go-version" /tmp/.go-version
 
 GOLANG_VERSION=$(cut -d. -f1,2 < /tmp/.go-version)
