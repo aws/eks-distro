@@ -3,8 +3,10 @@ BASE_DIRECTORY:=$(shell git rev-parse --show-toplevel)
 ifdef RELEASE_BRANCH
 _bootstrap:=$(shell ./build/bootstrap_build_variables.sh)
 export GIT_TAG:=$(shell cat .git_tag)
+INTERNAL_GIT_TAG:=$(shell cat .internal_git_tag)
 export GOLANG_VERSION:=$(shell cat .go-version)
 $(if $(GIT_TAG),$(shell rm -f .git_tag),$(error GIT_TAG is empty, .git_tag might be missing))
+$(if $(INTERNAL_GIT_TAG),$(shell rm -f .internal_git_tag),$(error INTERNAL_GIT_TAG is empty, .internal_git_tag might be missing))
 $(if $(GOLANG_VERSION),$(shell rm -f .go-version),$(error GOLANG_VERSION is empty, .go-version might be missing))
 endif
 
@@ -32,6 +34,10 @@ include $(BASE_DIRECTORY)/Common.mk
 
 build: validate-cli-version
 release: validate-cli-version
+
+.PHONY: update-internal-build-files
+update-internal-build-files:
+	latest=$$(build/latest_patch_git_tag.sh $(CLONE_URL) $$(cat $(RELEASE_BRANCH)/GIT_TAG) $(INTERNAL_GIT_TAG)) && echo "$$latest" > $(RELEASE_BRANCH)/GIT_TAG
 
 # To ensure this will work on mac, instead of building those archs
 # only build it when run. on a linux builder this extra make will be a noop
