@@ -1,0 +1,67 @@
+From 1f598f2174a9b8318832514c6193a1753836e867 Mon Sep 17 00:00:00 2001
+From: Yong Tang <yong.tang.github@outlook.com>
+Date: Thu, 9 Jul 2026 10:21:45 -0700
+Subject: [PATCH] plugin/transfer: Fix panic in CoreDNS transfer plugin caused
+ by empty DNS record (#8207)
+
+This PR fixes panic in CoreDNS transfer plugin caused by empty DNS record.
+
+Signed-off-by: Yong Tang <yong.tang.github@outlook.com>
+---
+ plugin/transfer/transfer.go      |  3 +++
+ plugin/transfer/transfer_test.go | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+
+diff --git a/plugin/transfer/transfer.go b/plugin/transfer/transfer.go
+index bbd91b5eb..69252fa5a 100644
+--- a/plugin/transfer/transfer.go
++++ b/plugin/transfer/transfer.go
+@@ -126,6 +126,9 @@ func (t *Transfer) ServeDNS(ctx context.Context, w dns.ResponseWriter, r *dns.Ms
+ 	l := 0
+ 	var soa *dns.SOA
+ 	for records := range pchan {
++		if len(records) == 0 {
++			continue
++		}
+ 		if x, ok := records[0].(*dns.SOA); ok && soa == nil {
+ 			soa = x
+ 		}
+diff --git a/plugin/transfer/transfer_test.go b/plugin/transfer/transfer_test.go
+index 2bf75ce07..035f7a1e9 100644
+--- a/plugin/transfer/transfer_test.go
++++ b/plugin/transfer/transfer_test.go
+@@ -388,3 +388,31 @@ func TestLongestMatchNilWhenNoMatch(t *testing.T) {
+ 		t.Fatalf("expected nil when no zones match, got %+v", got)
+ 	}
+ }
++
++type emptyBatchTransferer struct{}
++
++func (emptyBatchTransferer) Transfer(_ string, _ uint32) (<-chan []dns.RR, error) {
++	ch := make(chan []dns.RR, 1)
++
++	ch <- []dns.RR{}
++
++	close(ch)
++	return ch, nil
++}
++
++func TestTransferEmptyBatch(t *testing.T) {
++	tr := &Transfer{
++		Transferers: []Transferer{emptyBatchTransferer{}},
++		xfrs:        []*xfr{{Zones: []string{"example.org."}, to: []string{"*"}}},
++	}
++
++	req := new(dns.Msg)
++	req.SetQuestion("example.org.", dns.TypeAXFR)
++
++	rec := dnstest.NewRecorder(&test.ResponseWriter{TCP: true})
++
++	_, err := tr.ServeDNS(context.Background(), rec, req)
++	if err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++}
+-- 
+2.50.1
+
