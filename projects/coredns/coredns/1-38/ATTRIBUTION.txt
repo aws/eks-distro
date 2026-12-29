@@ -1,59 +1,59 @@
 
-** cloud.google.com/go/auth; version v0.22.0 --
+** cloud.google.com/go/auth; version v0.24.1-0.20261001053825-dbc26066f70a --
 https://github.com/googleapis/google-cloud-go
 
-** cloud.google.com/go/auth/oauth2adapt; version v0.2.8 --
+** cloud.google.com/go/auth/oauth2adapt; version v0.3.0 --
 https://github.com/googleapis/google-cloud-go
 
-** cloud.google.com/go/compute/metadata; version v0.9.0 --
+** cloud.google.com/go/compute/metadata; version v0.10.0 --
 https://github.com/googleapis/google-cloud-go
 
-** github.com/aws/aws-sdk-go-v2; version v1.43.4 --
+** github.com/aws/aws-sdk-go-v2; version v1.47.1 --
 https://github.com/aws/aws-sdk-go-v2
 
-** github.com/aws/aws-sdk-go-v2/config; version v1.32.35 --
+** github.com/aws/aws-sdk-go-v2/config; version v1.33.7 --
 https://github.com/aws/aws-sdk-go-v2/config
 
-** github.com/aws/aws-sdk-go-v2/credentials; version v1.19.34 --
+** github.com/aws/aws-sdk-go-v2/credentials; version v1.20.7 --
 https://github.com/aws/aws-sdk-go-v2/credentials
 
-** github.com/aws/aws-sdk-go-v2/feature/ec2/imds; version v1.18.35 --
+** github.com/aws/aws-sdk-go-v2/feature/ec2/imds; version v1.20.1 --
 https://github.com/aws/aws-sdk-go-v2/feature/ec2/imds
 
-** github.com/aws/aws-sdk-go-v2/internal/configsources; version v1.4.35 --
+** github.com/aws/aws-sdk-go-v2/internal/configsources; version v1.5.4 --
 https://github.com/aws/aws-sdk-go-v2/internal/configsources
 
-** github.com/aws/aws-sdk-go-v2/internal/endpoints/v2; version v2.7.35 --
+** github.com/aws/aws-sdk-go-v2/internal/endpoints/v2; version v2.8.4 --
 https://github.com/aws/aws-sdk-go-v2/internal/endpoints/v2
 
-** github.com/aws/aws-sdk-go-v2/internal/v4a; version v1.4.36 --
+** github.com/aws/aws-sdk-go-v2/internal/v4a; version v1.5.4 --
 https://github.com/aws/aws-sdk-go-v2/internal/v4a
 
-** github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding; version v1.13.15 --
+** github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding; version v1.13.19 --
 https://github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding
 
-** github.com/aws/aws-sdk-go-v2/service/internal/presigned-url; version v1.13.35 --
+** github.com/aws/aws-sdk-go-v2/service/internal/presigned-url; version v1.14.4 --
 https://github.com/aws/aws-sdk-go-v2/service/internal/presigned-url
 
-** github.com/aws/aws-sdk-go-v2/service/route53; version v1.65.6 --
+** github.com/aws/aws-sdk-go-v2/service/route53; version v1.70.2 --
 https://github.com/aws/aws-sdk-go-v2/service/route53
 
-** github.com/aws/aws-sdk-go-v2/service/secretsmanager; version v1.44.4 --
+** github.com/aws/aws-sdk-go-v2/service/secretsmanager; version v1.50.2 --
 https://github.com/aws/aws-sdk-go-v2/service/secretsmanager
 
-** github.com/aws/aws-sdk-go-v2/service/signin; version v1.5.4 --
+** github.com/aws/aws-sdk-go-v2/service/signin; version v1.10.2 --
 https://github.com/aws/aws-sdk-go-v2/service/signin
 
-** github.com/aws/aws-sdk-go-v2/service/sso; version v1.33.4 --
+** github.com/aws/aws-sdk-go-v2/service/sso; version v1.38.2 --
 https://github.com/aws/aws-sdk-go-v2/service/sso
 
-** github.com/aws/aws-sdk-go-v2/service/ssooidc; version v1.38.4 --
+** github.com/aws/aws-sdk-go-v2/service/ssooidc; version v1.43.2 --
 https://github.com/aws/aws-sdk-go-v2/service/ssooidc
 
-** github.com/aws/aws-sdk-go-v2/service/sts; version v1.45.4 --
+** github.com/aws/aws-sdk-go-v2/service/sts; version v1.51.2 --
 https://github.com/aws/aws-sdk-go-v2/service/sts
 
-** github.com/aws/smithy-go; version v1.27.6 --
+** github.com/aws/smithy-go; version v1.28.1 --
 https://github.com/aws/smithy-go
 
 ** github.com/Azure/go-autorest/autorest; version v0.11.30 --
@@ -80,13 +80,13 @@ https://github.com/Azure/go-autorest/logger
 ** github.com/Azure/go-autorest/tracing; version v0.6.0 --
 https://github.com/Azure/go-autorest/tracing
 
-** github.com/caddyserver/certmagic; version v0.25.4 --
+** github.com/caddyserver/certmagic; version v0.25.6 --
 https://github.com/caddyserver/certmagic
 
-** github.com/coredns/caddy; version v1.1.4-0.20250930002214-15135a999495 --
+** github.com/coredns/caddy; version v1.1.4 --
 https://github.com/coredns/caddy
 
-** github.com/coredns/coredns; version v1.14.7 --
+** github.com/coredns/coredns; version v1.15.0 --
 https://github.com/coredns/coredns
 
 ** github.com/coreos/go-semver/semver; version v0.3.1 --
@@ -95,50 +95,38 @@ https://github.com/coreos/go-semver
 ** github.com/coreos/go-systemd/v22; version v22.7.0 --
 https://github.com/coreos/go-systemd/v22
 
-** github.com/DataDog/datadog-agent/comp/core/tagger/origindetection; version v0.77.0 --
+** github.com/DataDog/datadog-agent/comp/core/tagger/origindetection; version v0.82.0 --
 https://github.com/DataDog/datadog-agent/comp/core/tagger/origindetection
 
-** github.com/DataDog/datadog-agent/pkg/obfuscate; version v0.77.0 --
+** github.com/DataDog/datadog-agent/pkg/obfuscate; version v0.82.0 --
 https://github.com/DataDog/datadog-agent/pkg/obfuscate
 
-** github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes; version v0.77.0 --
+** github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes; version v0.82.0 --
 https://github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes
 
-** github.com/DataDog/datadog-agent/pkg/proto/pbgo/trace; version v0.77.0 --
+** github.com/DataDog/datadog-agent/pkg/proto/pbgo/trace; version v0.82.0 --
 https://github.com/DataDog/datadog-agent/pkg/proto
 
-** github.com/DataDog/datadog-agent/pkg/remoteconfig/state; version v0.77.0 --
+** github.com/DataDog/datadog-agent/pkg/remoteconfig/state; version v0.82.0 --
 https://github.com/DataDog/datadog-agent/pkg/remoteconfig/state
 
-** github.com/DataDog/datadog-agent/pkg/trace; version v0.77.0 --
+** github.com/DataDog/datadog-agent/pkg/trace; version v0.82.0 --
 https://github.com/DataDog/datadog-agent/pkg/trace
 
-** github.com/DataDog/datadog-agent/pkg/trace/log; version v0.77.0 --
+** github.com/DataDog/datadog-agent/pkg/trace/log; version v0.82.0 --
 https://github.com/DataDog/datadog-agent/pkg/trace/log
 
-** github.com/DataDog/datadog-agent/pkg/trace/otel/traceutil; version v0.77.0 --
-https://github.com/DataDog/datadog-agent/pkg/trace/otel
-
-** github.com/DataDog/datadog-agent/pkg/trace/stats; version v0.77.0 --
+** github.com/DataDog/datadog-agent/pkg/trace/stats; version v0.82.0 --
 https://github.com/DataDog/datadog-agent/pkg/trace/stats
 
-** github.com/DataDog/datadog-agent/pkg/trace/traceutil; version v0.77.0 --
+** github.com/DataDog/datadog-agent/pkg/trace/traceutil; version v0.82.0 --
 https://github.com/DataDog/datadog-agent/pkg/trace/traceutil
 
-** github.com/DataDog/datadog-agent/pkg/util/log; version v0.77.0 --
-https://github.com/DataDog/datadog-agent/pkg/util/log
-
-** github.com/DataDog/datadog-agent/pkg/util/scrubber; version v0.77.0 --
-https://github.com/DataDog/datadog-agent/pkg/util/scrubber
-
-** github.com/DataDog/datadog-agent/pkg/version; version v0.77.0 --
-https://github.com/DataDog/datadog-agent/pkg/version
-
-** github.com/DataDog/dd-trace-go/v2; version v2.8.2 --
+** github.com/DataDog/dd-trace-go/v2; version v2.10.1 --
 https://github.com/DataDog/dd-trace-go/v2
 
-** github.com/DataDog/go-libddwaf/v4; version v4.9.0 --
-https://github.com/DataDog/go-libddwaf/v4
+** github.com/DataDog/go-libddwaf/v5; version v5.0.1 --
+https://github.com/DataDog/go-libddwaf/v5
 
 ** github.com/DataDog/go-runtime-metrics-internal/pkg/runtimemetrics; version v0.0.4-0.20260217080614-b0f4edc38a6d --
 https://github.com/DataDog/go-runtime-metrics-internal
@@ -167,22 +155,55 @@ https://github.com/go-logr/logr
 ** github.com/go-logr/stdr; version v1.2.2 --
 https://github.com/go-logr/stdr
 
-** github.com/go-openapi/jsonpointer; version v0.21.0 --
+** github.com/go-openapi/jsonpointer; version v1.0.0 --
 https://github.com/go-openapi/jsonpointer
 
-** github.com/go-openapi/jsonreference; version v0.20.2 --
+** github.com/go-openapi/jsonreference; version v1.0.0 --
 https://github.com/go-openapi/jsonreference
 
-** github.com/go-openapi/swag; version v0.23.0 --
+** github.com/go-openapi/swag; version v0.27.1 --
 https://github.com/go-openapi/swag
+
+** github.com/go-openapi/swag/cmdutils; version v0.27.1 --
+https://github.com/go-openapi/swag/cmdutils
+
+** github.com/go-openapi/swag/conv; version v0.27.1 --
+https://github.com/go-openapi/swag/conv
+
+** github.com/go-openapi/swag/fileutils; version v0.27.1 --
+https://github.com/go-openapi/swag/fileutils
+
+** github.com/go-openapi/swag/jsonutils; version v0.27.1 --
+https://github.com/go-openapi/swag/jsonutils
+
+** github.com/go-openapi/swag/loading; version v0.27.1 --
+https://github.com/go-openapi/swag/loading
+
+** github.com/go-openapi/swag/mangling; version v0.27.1 --
+https://github.com/go-openapi/swag/mangling
+
+** github.com/go-openapi/swag/netutils; version v0.27.1 --
+https://github.com/go-openapi/swag/netutils
+
+** github.com/go-openapi/swag/pools; version v0.27.1 --
+https://github.com/go-openapi/swag/pools
+
+** github.com/go-openapi/swag/stringutils; version v0.27.1 --
+https://github.com/go-openapi/swag/stringutils
+
+** github.com/go-openapi/swag/typeutils; version v0.27.1 --
+https://github.com/go-openapi/swag/typeutils
+
+** github.com/go-openapi/swag/yamlutils; version v0.27.1 --
+https://github.com/go-openapi/swag/yamlutils
 
 ** github.com/google/gnostic-models; version v0.7.0 --
 https://github.com/google/gnostic-models
 
-** github.com/google/s2a-go; version v0.1.9 --
+** github.com/google/s2a-go; version v0.1.11 --
 https://github.com/google/s2a-go
 
-** github.com/googleapis/enterprise-certificate-proxy/client; version v0.3.19 --
+** github.com/googleapis/enterprise-certificate-proxy/client; version v0.3.22 --
 https://github.com/googleapis/enterprise-certificate-proxy
 
 ** github.com/hashicorp/cronexpr; version v1.1.3 --
@@ -191,10 +212,10 @@ https://github.com/hashicorp/cronexpr
 ** github.com/infobloxopen/go-trees; version v0.0.0-20200715205103-96a057b8dfb9 --
 https://github.com/infobloxopen/go-trees
 
-** github.com/klauspost/compress; version v1.19.1 --
+** github.com/klauspost/compress; version v1.20.2 --
 https://github.com/klauspost/compress
 
-** github.com/mholt/acmez/v3; version v3.1.6 --
+** github.com/mholt/acmez/v3; version v3.1.7 --
 https://github.com/mholt/acmez/v3
 
 ** github.com/minio/simdjson-go; version v0.4.5 --
@@ -230,13 +251,13 @@ https://github.com/pires/go-proxyproto
 ** github.com/prometheus/client_golang/prometheus; version v1.24.1 --
 https://github.com/prometheus/client_golang
 
-** github.com/prometheus/client_model/go; version v0.6.2 --
+** github.com/prometheus/client_model/go; version v0.6.3 --
 https://github.com/prometheus/client_model
 
-** github.com/prometheus/common; version v0.70.1 --
+** github.com/prometheus/common; version v0.72.0 --
 https://github.com/prometheus/common
 
-** github.com/prometheus/exporter-toolkit/web; version v0.17.1 --
+** github.com/prometheus/exporter-toolkit/web; version v0.20.0 --
 https://github.com/prometheus/exporter-toolkit
 
 ** github.com/prometheus/procfs; version v0.21.1 --
@@ -248,79 +269,79 @@ https://github.com/puzpuzpuz/xsync/v3
 ** github.com/tklauser/numcpus; version v0.11.0 --
 https://github.com/tklauser/numcpus
 
-** go.etcd.io/etcd/api/v3; version v3.7.1 --
+** go.etcd.io/etcd/api/v3; version v3.7.2 --
 https://github.com/etcd-io/etcd
 
-** go.etcd.io/etcd/client/pkg/v3; version v3.7.1 --
+** go.etcd.io/etcd/client/pkg/v3; version v3.7.2 --
 https://github.com/etcd-io/etcd
 
-** go.etcd.io/etcd/client/v3; version v3.7.1 --
+** go.etcd.io/etcd/client/v3; version v3.7.2 --
 https://github.com/etcd-io/etcd
 
 ** go.opentelemetry.io/auto/sdk; version v1.2.1 --
 https://github.com/open-telemetry/opentelemetry-go-instrumentation
 
-** go.opentelemetry.io/collector/component; version v1.51.1-0.20260205185216-81bc641f26c0 --
+** go.opentelemetry.io/collector/component; version v1.61.0 --
 https://github.com/open-telemetry/opentelemetry-collector
 
-** go.opentelemetry.io/collector/featuregate; version v1.51.1-0.20260205185216-81bc641f26c0 --
+** go.opentelemetry.io/collector/featuregate; version v1.61.0 --
 https://github.com/open-telemetry/opentelemetry-collector
 
-** go.opentelemetry.io/collector/pdata; version v1.51.1-0.20260205185216-81bc641f26c0 --
+** go.opentelemetry.io/collector/pdata; version v1.61.0 --
 https://github.com/open-telemetry/opentelemetry-collector
 
-** go.opentelemetry.io/collector/pdata/pprofile; version v0.145.1-0.20260205185216-81bc641f26c0 --
+** go.opentelemetry.io/collector/pdata/pprofile; version v0.155.0 --
 https://github.com/open-telemetry/opentelemetry-collector
 
 ** go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp; version v0.69.0 --
 https://github.com/open-telemetry/opentelemetry-go-contrib
 
-** go.opentelemetry.io/otel; version v1.44.0 --
+** go.opentelemetry.io/otel; version v1.47.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/metric; version v1.44.0 --
+** go.opentelemetry.io/otel/log; version v1.47.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/trace; version v1.44.0 --
+** go.opentelemetry.io/otel/metric; version v1.47.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/proto/otlp; version v1.9.0 --
+** go.opentelemetry.io/otel/trace; version v1.47.0 --
+https://github.com/open-telemetry/opentelemetry-go
+
+** go.opentelemetry.io/proto/otlp; version v1.10.0 --
 https://github.com/open-telemetry/opentelemetry-proto-go
 
 ** go.yaml.in/yaml/v2; version v2.4.4 --
 https://github.com/yaml/go-yaml
 
-** google.golang.org/genproto/googleapis/api; version v0.0.0-20260706201446-f0a921348800 --
+** google.golang.org/genproto/googleapis/api; version v0.0.0-20260715232425-e75dac1f907d --
 https://github.com/googleapis/go-genproto
 
-** google.golang.org/genproto/googleapis/rpc; version v0.0.0-20260803160001-6ac0973c030d --
+** google.golang.org/genproto/googleapis/rpc; version v0.0.0-20260928230214-8a89bd6388cc --
 https://github.com/googleapis/go-genproto
 
 ** google.golang.org/grpc; version v1.84.0 --
 https://github.com/grpc/grpc-go
 
-** gopkg.in/ini.v1; version v1.67.1 --
-https://gopkg.in/ini.v1
-
-** k8s.io/api; version v0.35.4 --
+** k8s.io/api; version v0.37.1 --
 https://github.com/kubernetes/api
 
-** k8s.io/apimachinery/pkg; version v0.35.4 --
+** k8s.io/apimachinery/pkg; version v0.37.1 --
 https://github.com/kubernetes/apimachinery
 
-** k8s.io/client-go; version v0.35.4 --
+** k8s.io/client-go; version v0.37.1 --
 https://github.com/kubernetes/client-go
 
 ** k8s.io/klog/v2; version v2.140.0 --
 https://github.com/kubernetes/klog
 
-** k8s.io/kube-openapi/pkg; version v0.0.0-20250910181357-589584f1c912 --
+** k8s.io/kube-openapi/pkg; version v0.0.0-20260721132016-d427ff9ee9ad --
 https://github.com/kubernetes/kube-openapi
 
-** k8s.io/kube-openapi/pkg/validation/spec; version v0.0.0-20250910181357-589584f1c912 --
+** k8s.io/kube-openapi/pkg/validation/spec; version v0.0.0-20260721132016-d427ff9ee9ad --
 https://github.com/kubernetes/kube-openapi
 
-** k8s.io/utils; version v0.0.0-20251002143259-bc988d571ff4 --
+** k8s.io/utils; version v0.0.0-20260626114624-be93311217bd --
 https://github.com/kubernetes/utils
 
 ** sigs.k8s.io/json; version v0.0.0-20250730193827-2d320260d730 --
@@ -332,7 +353,7 @@ https://github.com/kubernetes-sigs/mcs-api
 ** sigs.k8s.io/randfill; version v1.0.0 --
 https://github.com/kubernetes-sigs/randfill
 
-** sigs.k8s.io/structured-merge-diff/v6; version v6.3.0 --
+** sigs.k8s.io/structured-merge-diff/v6; version v6.4.2 --
 https://github.com/kubernetes-sigs/structured-merge-diff
 
 ** sigs.k8s.io/yaml; version v1.6.0 --
@@ -582,6 +603,90 @@ Copyright 2021 Datadog, Inc.
 This product includes software developed at Datadog (https://www.datadoghq.com/).
 
 
+* For github.com/go-openapi/jsonpointer see also this required NOTICE:
+Copyright 2015-2025 go-swagger maintainers
+
+// SPDX-FileCopyrightText: Copyright 2015-2025 go-swagger maintainers
+// SPDX-License-Identifier: Apache-2.0
+
+This software library, github.com/go-openapi/jsonpointer, includes software developed
+by the go-swagger and go-openapi maintainers ("go-swagger maintainers").
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this software except in compliance with the License.
+
+You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0.
+
+This software is copied from, derived from, and inspired by other original software products.
+It ships with copies of other software which license terms are recalled below.
+
+The original software was authored on 25-02-2013 by sigu-399 (https://github.com/sigu-399, sigu.399@gmail.com).
+
+github.com/sigu-399/jsonpointer
+===========================
+
+// SPDX-FileCopyrightText: Copyright 2013 sigu-399 ( https://github.com/sigu-399 )
+// SPDX-License-Identifier: Apache-2.0
+
+Copyright 2013 sigu-399 ( https://github.com/sigu-399 )
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+
+* For github.com/go-openapi/jsonreference see also this required NOTICE:
+Copyright 2015-2025 go-swagger maintainers
+
+// SPDX-FileCopyrightText: Copyright 2015-2025 go-swagger maintainers
+// SPDX-License-Identifier: Apache-2.0
+
+This software library, github.com/go-openapi/jsonreference, includes software developed
+by the go-swagger and go-openapi maintainers ("go-swagger maintainers").
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this software except in compliance with the License.
+
+You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0.
+
+This software is copied from, derived from, and inspired by other original software products.
+It ships with copies of other software which license terms are recalled below.
+
+The original software was authored on 25-02-2013 by sigu-399 (https://github.com/sigu-399, sigu.399@gmail.com).
+
+github.com/sigh-399/jsonreference
+===========================
+
+// SPDX-FileCopyrightText: Copyright 2013 sigu-399 ( https://github.com/sigu-399 )
+// SPDX-License-Identifier: Apache-2.0
+
+Copyright 2013 sigu-399 ( https://github.com/sigu-399 )
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+
 * For github.com/prometheus/client_golang/prometheus see also this required NOTICE:
 Prometheus instrumentation library for Go applications
 Copyright 2012-2015 The Prometheus Authors
@@ -730,10 +835,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/aws/aws-sdk-go-v2/internal/sync/singleflight; version v1.43.4 --
+** github.com/aws/aws-sdk-go-v2/internal/sync/singleflight; version v1.47.1 --
 https://github.com/aws/aws-sdk-go-v2
 
-** github.com/aws/smithy-go/internal/sync/singleflight; version v1.27.6 --
+** github.com/aws/smithy-go/internal/sync/singleflight; version v1.28.1 --
 https://github.com/aws/smithy-go
 
 Copyright (c) 2009 The Go Authors. All rights reserved.
@@ -764,6 +869,42 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+
+------
+
+** github.com/aws/smithy-go/transport/http/protocol/internal/json/internal/stdlib; version v1.28.1 --
+https://github.com/aws/smithy-go
+
+** k8s.io/apimachinery/third_party/forked/golang; version v0.37.1 --
+https://github.com/kubernetes/apimachinery
+
+Copyright (c) 2009 The Go Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
@@ -897,7 +1038,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/googleapis/gax-go/v2; version v2.23.0 --
+** github.com/googleapis/gax-go/v2; version v2.26.2 --
 https://github.com/googleapis/gax-go/v2
 
 Copyright 2016, Google Inc.
@@ -996,7 +1137,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/klauspost/compress/internal/snapref; version v1.19.1 --
+** github.com/klauspost/compress/internal/snapref; version v1.20.2 --
 https://github.com/klauspost/compress
 
 Copyright (c) 2011 The Snappy-Go Authors. All rights reserved.
@@ -1029,7 +1170,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/klauspost/compress/s2; version v1.19.1 --
+** github.com/klauspost/compress/s2; version v1.20.2 --
 https://github.com/klauspost/compress
 
 Copyright (c) 2011 The Snappy-Go Authors. All rights reserved.
@@ -1063,7 +1204,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/miekg/dns; version v1.1.72 --
+** github.com/miekg/dns; version v1.1.73 --
 https://github.com/miekg/dns
 
 BSD 3-Clause License
@@ -1236,7 +1377,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/shirou/gopsutil/v4; version v4.26.2 --
+** github.com/shirou/gopsutil/v4; version v4.26.6 --
 https://github.com/shirou/gopsutil/v4
 
 gopsutil is distributed under BSD license reproduced below.
@@ -1371,37 +1512,37 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** golang.org/go; version go1.26.11 --
+** golang.org/go; version go1.26.12 --
 https://github.com/golang/go
 
-** golang.org/x/crypto; version v0.57.0 --
+** golang.org/x/crypto; version v0.60.0 --
 https://go.googlesource.com/crypto
 
-** golang.org/x/exp/constraints; version v0.0.0-20260209203927-2842357ff358 --
+** golang.org/x/exp/constraints; version v0.0.0-20260529124908-c761662dc8c9 --
 https://go.googlesource.com/exp
 
-** golang.org/x/mod/semver; version v0.41.0 --
+** golang.org/x/mod/semver; version v0.42.0 --
 https://go.googlesource.com/mod
 
-** golang.org/x/net; version v0.60.0 --
+** golang.org/x/net; version v0.64.0 --
 https://go.googlesource.com/net
 
-** golang.org/x/oauth2; version v0.36.0 --
+** golang.org/x/oauth2; version v0.37.0 --
 https://go.googlesource.com/oauth2
 
-** golang.org/x/sync/errgroup; version v0.23.0 --
+** golang.org/x/sync/errgroup; version v0.25.0 --
 https://go.googlesource.com/sync
 
-** golang.org/x/sys; version v0.48.0 --
+** golang.org/x/sys; version v0.50.0 --
 https://go.googlesource.com/sys
 
-** golang.org/x/term; version v0.46.0 --
+** golang.org/x/term; version v0.48.0 --
 https://go.googlesource.com/term
 
-** golang.org/x/text; version v0.42.0 --
+** golang.org/x/text; version v0.44.0 --
 https://go.googlesource.com/text
 
-** golang.org/x/time/rate; version v0.15.0 --
+** golang.org/x/time/rate; version v0.16.0 --
 https://go.googlesource.com/time
 
 Copyright 2009 The Go Authors.
@@ -1467,7 +1608,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** google.golang.org/api; version v0.292.0 --
+** google.golang.org/api; version v0.301.0 --
 https://github.com/googleapis/google-api-go-client
 
 Copyright (c) 2011 Google Inc. All rights reserved.
@@ -1500,7 +1641,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** google.golang.org/api/internal/third_party/uritemplates; version v0.292.0 --
+** google.golang.org/api/internal/third_party/uritemplates; version v0.301.0 --
 https://github.com/googleapis/google-api-go-client
 
 Copyright (c) 2013 Joshua Tacoma. All rights reserved.
@@ -1533,7 +1674,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** google.golang.org/protobuf; version v1.36.11 --
+** google.golang.org/protobuf; version v1.36.12 --
 https://github.com/protocolbuffers/protobuf-go
 
 Copyright (c) 2018 The Go Authors. All rights reserved.
@@ -1631,40 +1772,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** k8s.io/apimachinery/third_party/forked/golang; version v0.35.4 --
-https://github.com/kubernetes/apimachinery
-
-Copyright (c) 2009 The Go Authors. All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
-
-   * Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-   * Redistributions in binary form must reproduce the above
-copyright notice, this list of conditions and the following disclaimer
-in the documentation and/or other materials provided with the
-distribution.
-   * Neither the name of Google Inc. nor the names of its
-contributors may be used to endorse or promote products derived from
-this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-------
-
-** k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json; version v0.0.0-20250910181357-589584f1c912 --
+** k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json; version v0.0.0-20260721132016-d427ff9ee9ad --
 https://github.com/kubernetes/kube-openapi
 
 Copyright (c) 2020 The Go Authors. All rights reserved.
@@ -1697,7 +1805,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** k8s.io/utils/internal/third_party/forked/golang/net; version v0.0.0-20251002143259-bc988d571ff4 --
+** k8s.io/utils/internal/third_party/forked/golang/net; version v0.0.0-20260626114624-be93311217bd --
 https://github.com/kubernetes/utils
 
 Copyright (c) 2012 The Go Authors. All rights reserved.
@@ -1882,10 +1990,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ------
 
-** github.com/oschwald/geoip2-golang/v2; version v2.2.0 --
+** github.com/oschwald/geoip2-golang/v2; version v2.4.0 --
 https://github.com/oschwald/geoip2-golang/v2
 
-** github.com/oschwald/maxminddb-golang/v2; version v2.3.0 --
+** github.com/oschwald/maxminddb-golang/v2; version v2.6.0 --
 https://github.com/oschwald/maxminddb-golang/v2
 
 ISC License
@@ -1918,7 +2026,7 @@ Copyright (c) Microsoft Corporation.
 https://github.com/beorn7/perks
 Copyright (C) 2013 Blake Mizerany
 
-** github.com/caddyserver/zerossl; version v0.1.5 --
+** github.com/caddyserver/zerossl; version v0.1.6 --
 https://github.com/caddyserver/zerossl
 Copyright (c) 2024 Matthew Holt
 
@@ -1930,15 +2038,15 @@ Copyright (c) 2014 Cenk Altı
 https://github.com/cespare/xxhash/v2
 Copyright (c) 2016 Caleb Spare
 
-** github.com/DataDog/datadog-go/v5/statsd; version v5.8.3 --
+** github.com/DataDog/datadog-go/v5/statsd; version v5.9.0 --
 https://github.com/DataDog/datadog-go/v5
 Copyright (c) 2015 Datadog, Inc
 
-** github.com/DataDog/go-sqllexer; version v0.1.13 --
+** github.com/DataDog/go-sqllexer; version v0.2.3 --
 https://github.com/DataDog/go-sqllexer
 Copyright (c) 2023 Datadog, Inc.
 
-** github.com/emicklei/go-restful/v3; version v3.12.2 --
+** github.com/emicklei/go-restful/v3; version v3.13.0 --
 https://github.com/emicklei/go-restful/v3
 Copyright (c) 2012,2013 Ernest Micklei
 
@@ -1950,7 +2058,7 @@ Copyright (c) 2018 Anton Medvedev
 https://github.com/felixge/httpsnoop
 Copyright (c) 2016 Felix Geisendörfer (felix@debuggable.com)
 
-** github.com/fxamacker/cbor/v2; version v2.9.0 --
+** github.com/fxamacker/cbor/v2; version v2.9.1 --
 https://github.com/fxamacker/cbor/v2
 Copyright (c) 2019-present Faye Amacker
 
@@ -1964,10 +2072,6 @@ https://github.com/golang-jwt/jwt/v5
 Copyright (c) 2012 Dave Grijalva
 Copyright (c) 2021 golang-jwt maintainers
 
-** github.com/josharian/intern; version v1.0.0 --
-https://github.com/josharian/intern
-Copyright (c) 2019 Josh Bleecher Snyder
-
 ** github.com/jpillora/backoff; version v1.0.0 --
 https://github.com/jpillora/backoff
 Copyright (c) 2017 Jaime Pillora
@@ -1976,21 +2080,17 @@ Copyright (c) 2017 Jaime Pillora
 https://github.com/json-iterator/go
 Copyright (c) 2016 json-iterator
 
-** github.com/klauspost/compress/zstd/internal/xxhash; version v1.19.1 --
+** github.com/klauspost/compress/zstd/internal/xxhash; version v1.20.2 --
 https://github.com/klauspost/compress
 Copyright (c) 2016 Caleb Spare
 
-** github.com/klauspost/cpuid/v2; version v2.3.0 --
+** github.com/klauspost/cpuid/v2; version v2.4.0 --
 https://github.com/klauspost/cpuid/v2
 Copyright (c) 2015 Klaus Post
 
 ** github.com/libdns/libdns; version v1.1.1 --
 https://github.com/libdns/libdns
 Copyright (c) 2020 Matthew Holt
-
-** github.com/mailru/easyjson; version v0.7.7 --
-https://github.com/mailru/easyjson
-Copyright (c) 2016 Mail.Ru Group
 
 ** github.com/mitchellh/go-homedir; version v1.1.0 --
 https://github.com/mitchellh/go-homedir
@@ -2004,11 +2104,11 @@ Copyright (c) 2013 Mitchell Hashimoto
 https://github.com/philhofer/fwd
 Copyright (c) 2014-2015, Philip Hofer
 
-** github.com/quic-go/quic-go; version v0.61.0 --
+** github.com/quic-go/quic-go; version v0.64.1 --
 https://github.com/quic-go/quic-go
 Copyright (c) 2016 the quic-go authors & Google, Inc.
 
-** github.com/secure-systems-lab/go-securesystemslib/cjson; version v0.10.0 --
+** github.com/secure-systems-lab/go-securesystemslib/cjson; version v0.11.0 --
 https://github.com/secure-systems-lab/go-securesystemslib
 Copyright (c) 2021 NYU Secure Systems Lab
 
@@ -2019,6 +2119,10 @@ Copyright (c) 2020 Trail of Bits
 ** github.com/x448/float16; version v0.8.4 --
 https://github.com/x448/float16
 Copyright (c) 2019 Montgomery Edwards⁴⁴⁸ and Faye Amacker
+
+** go.etcd.io/bbolt; version v1.5.0 --
+https://github.com/etcd-io/bbolt
+Copyright (c) 2013 Ben Johnson
 
 ** go.uber.org/atomic; version v1.11.0 --
 https://github.com/uber-go/atomic
@@ -2185,7 +2289,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ------
 
-** github.com/tinylib/msgp/msgp; version v1.6.3 --
+** github.com/tinylib/msgp/msgp; version v1.6.4 --
 https://github.com/tinylib/msgp
 Copyright (c) 2014 Philip Hofer
 Copyright (c) 2009 The Go Authors (license at http://golang.org) where indicated
@@ -2199,14 +2303,8 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ------
 
-** go.yaml.in/yaml/v3; version v3.0.4 --
+** go.yaml.in/yaml/v3; version v3.0.5 --
 https://github.com/yaml/go-yaml
-Copyright (c) 2006-2010 Kirill Simonov
-Copyright (c) 2006-2011 Kirill Simonov
-Copyright (c) 2011-2019 Canonical Ltd
-
-** gopkg.in/yaml.v3; version v3.0.1 --
-https://gopkg.in/yaml.v3
 Copyright (c) 2006-2010 Kirill Simonov
 Copyright (c) 2006-2011 Kirill Simonov
 Copyright (c) 2011-2019 Canonical Ltd
@@ -2262,22 +2360,6 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 * For go.yaml.in/yaml/v3 see also this required NOTICE:
-Copyright 2011-2016 Canonical Ltd.
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-
-
-* For gopkg.in/yaml.v3 see also this required NOTICE:
 Copyright 2011-2016 Canonical Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -3397,11 +3479,11 @@ Exhibit B - “Incompatible With Secondary Licenses” Notice
 
 ------
 
-** github.com/hashicorp/go-version; version v1.8.0 --
+** github.com/hashicorp/go-version; version v1.9.0 --
 https://github.com/hashicorp/go-version
 
     * Package github.com/hashicorp/go-version's source code may be found at:
-    https://github.com/hashicorp/go-version/tree/v1.8.0 
+    https://github.com/hashicorp/go-version/tree/v1.9.0 
 
 Copyright IBM Corp. 2014, 2025
 
