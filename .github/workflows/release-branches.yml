@@ -1,0 +1,17 @@
+name: release-branches
+on:
+  pull_request:
+    paths:
+      - release/AUTOMATED_RELEASE_BRANCHES
+      - release/SUPPORTED_RELEASE_BRANCHES
+      - build/lib/release_pr.sh
+      - build/lib/release_branches_test.sh
+      - .github/workflows/release-branches.yml
+permissions:
+  contents: read
+jobs:
+  test-release-branches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test-release-branches

@@ -18,6 +18,7 @@ RELEASE_PR_UPSTREAM_REPO="aws/eks-distro"
 RELEASE_PR_GITHUB_TOKEN_FILE="/secrets/github-secrets/token"
 # shellcheck disable=SC2034
 RELEASE_PR_DEV_RELEASE_BUCKET="eks-distro-dev-release-artifacts"
+RELEASE_PR_AUTOMATED_BRANCHES_FILE="release/AUTOMATED_RELEASE_BRANCHES"
 
 function release_pr::require_job() {
     if [ "${DRY_RUN:-false}" != "true" ] && [ -z "${JOB_TYPE:-}" ]; then
@@ -82,6 +83,42 @@ function release_pr::read_file() {
     if git cat-file -e "${ref}:${path}" 2>/dev/null; then
         git show "${ref}:${path}" | tr -d '[:space:]'
     fi
+}
+
+function release_pr::automated_branches() {
+    local -r ref="$1"
+    local branches
+    branches=$(git show "${ref}:${RELEASE_PR_AUTOMATED_BRANCHES_FILE}")
+    if [ -z "${branches}" ] || grep -qvE '^1-[0-9]+$' <<< "${branches}"; then
+        echo "ERROR: ${RELEASE_PR_AUTOMATED_BRANCHES_FILE} must list one release branch such as 1-36 per line" >&2
+        return 1
+    fi
+    echo "${branches}"
+}
+
+# Prints the automated release branches that have not reached the EKS end of extended support date.
+function release_pr::supported_automated_branches() {
+    local -r ref="$1"
+    local branches versions now
+    branches=$(release_pr::automated_branches "${ref}")
+    versions=$(aws eks describe-cluster-versions --include-all --region us-west-2 \
+        --query "clusterVersions[].[clusterVersion,endOfExtendedSupportDate]" --output text)
+    now=$(date +%s)
+
+    local branch end_date end_seconds
+    for branch in ${branches}; do
+        end_date=$(awk -v version="${branch/-/.}" '$1 == version { print $2 }' <<< "${versions}")
+        if [[ ! "${end_date}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T ]]; then
+            echo "ERROR: EKS returned no end of extended support date for ${branch}" >&2
+            return 1
+        fi
+        end_seconds=$(date -d "${end_date}" +%s)
+        if [ "${now}" -ge "${end_seconds}" ]; then
+            echo "Skipping ${branch} because EKS extended support ended at ${end_date}" >&2
+            continue
+        fi
+        echo "${branch}"
+    done
 }
 
 function release_pr::job_logs_line() {
