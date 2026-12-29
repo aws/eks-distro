@@ -266,6 +266,10 @@ update-dev-release-prs:
 update-prod-release-prs:
 	build/update-prod-release/create_pr.sh
 
+.PHONY: update-release-branches-prs
+update-release-branches-prs:
+	build/update-release-branches/create_pr.sh
+
 .PHONY: update-release-docs-prs
 update-release-docs-prs:
 	build/update-release-docs/create_pr.sh

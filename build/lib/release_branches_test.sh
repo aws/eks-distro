@@ -55,7 +55,8 @@ function check() {
     fi
 }
 
-git init -q "${TEST_REPO}"
+git init -q -b main "${TEST_REPO}"
+git -C "${TEST_REPO}" remote add upstream "${TEST_REPO}"
 mkdir "${TEST_REPO}/release"
 
 commit_branches "1-31\n1-32\n"
@@ -80,6 +81,35 @@ commit_branches "1-32 1-33\n"
 check "fails on malformed branch list" 1 "" release_pr::automated_branches
 commit_branches ""
 check "fails on empty branch list" 1 "" release_pr::automated_branches
+
+function check_branch_prs() {
+    local -r name="$1"
+    local -r want="$2"
+    local output
+    output=$(DRY_RUN=true "${TEST_REPO}/build/update-release-branches/create_pr.sh" 2>&1 | grep -oE 'with PR "[^"]+"|^Waiting to [a-z]+ 1-[0-9]+' | xargs || true)
+    if [ "${output}" == "${want}" ]; then
+        echo "PASS: ${name}"
+    else
+        echo "FAIL: ${name}: got '${output}'"
+        FAILURES=$(( FAILURES + 1 ))
+    fi
+}
+
+export -f aws
+export AWS_EXIT_CODE CLUSTER_VERSIONS
+cp -r "${REPO_ROOT}/build" "${TEST_REPO}/build"
+printf "1-31\n1-32\n1-38\n1-39\n" > "${TEST_REPO}/release/SUPPORTED_RELEASE_BRANCHES"
+mkdir -p "${TEST_REPO}"/release/1-{31,38}/production "${TEST_REPO}"/docs/contents/releases/1-{31,38}
+echo 54 > "${TEST_REPO}/release/1-31/production/RELEASE"
+echo 1 > "${TEST_REPO}/release/1-38/production/RELEASE"
+CLUSTER_VERSIONS=$'1.38\t2099-03-26T00:00:00+00:00\n1.32\t2099-03-23T00:00:00+00:00\n1.31\t2020-11-26T00:00:00+00:00'
+commit_branches "1-31\n1-32\n"
+check_branch_prs "waits for docs before opening branch PRs" "Waiting to remove 1-31 Waiting to automate 1-38"
+
+mkdir "${TEST_REPO}/docs/contents/releases/1-31/54" "${TEST_REPO}/docs/contents/releases/1-38/1"
+touch "${TEST_REPO}/docs/contents/releases/1-31/54/index.md" "${TEST_REPO}/docs/contents/releases/1-38/1/index.md"
+commit_branches "1-31\n1-32\n"
+check_branch_prs "opens one PR per ended or new branch" "with PR Remove ended release branch: 1-31 with PR Automate releases: 1-38"
 
 AUTOMATED=$(cat "${REPO_ROOT}/${RELEASE_PR_AUTOMATED_BRANCHES_FILE}")
 UNSUPPORTED=$(grep -vxFf "${REPO_ROOT}/release/SUPPORTED_RELEASE_BRANCHES" <<< "${AUTOMATED}" || true)

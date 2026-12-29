@@ -6,6 +6,7 @@ on:
       - release/SUPPORTED_RELEASE_BRANCHES
       - build/lib/release_pr.sh
       - build/lib/release_branches_test.sh
+      - build/update-release-branches/create_pr.sh
       - .github/workflows/release-branches.yml
 permissions:
   contents: read

@@ -96,24 +96,44 @@ function release_pr::automated_branches() {
     echo "${branches}"
 }
 
+function release_pr::cluster_versions() {
+    aws eks describe-cluster-versions --include-all --region us-west-2 \
+        --query "clusterVersions[].[clusterVersion,endOfExtendedSupportDate]" --output text
+}
+
+function release_pr::support_end_date() {
+    local -r versions="$1"
+    local -r branch="$2"
+    awk -v version="${branch/-/.}" '$1 == version && $2 ~ /^[0-9]+-[0-9]+-[0-9]+T/ { print $2 }' <<< "${versions}"
+}
+
+function release_pr::has_ended() {
+    local -r end_date="$1"
+    local end_seconds
+    end_seconds=$(date -d "${end_date}" +%s)
+    if [ "$(date +%s)" -ge "${end_seconds}" ]; then
+        echo "yes"
+    else
+        echo "no"
+    fi
+}
+
 # Prints the automated release branches that have not reached the EKS end of extended support date.
 function release_pr::supported_automated_branches() {
     local -r ref="$1"
-    local branches versions now
+    local branches versions
     branches=$(release_pr::automated_branches "${ref}")
-    versions=$(aws eks describe-cluster-versions --include-all --region us-west-2 \
-        --query "clusterVersions[].[clusterVersion,endOfExtendedSupportDate]" --output text)
-    now=$(date +%s)
+    versions=$(release_pr::cluster_versions)
 
-    local branch end_date end_seconds
+    local branch end_date ended
     for branch in ${branches}; do
-        end_date=$(awk -v version="${branch/-/.}" '$1 == version { print $2 }' <<< "${versions}")
-        if [[ ! "${end_date}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T ]]; then
+        end_date=$(release_pr::support_end_date "${versions}" "${branch}")
+        if [ -z "${end_date}" ]; then
             echo "ERROR: EKS returned no end of extended support date for ${branch}" >&2
             return 1
         fi
-        end_seconds=$(date -d "${end_date}" +%s)
-        if [ "${now}" -ge "${end_seconds}" ]; then
+        ended=$(release_pr::has_ended "${end_date}")
+        if [ "${ended}" == "yes" ]; then
             echo "Skipping ${branch} because EKS extended support ended at ${end_date}" >&2
             continue
         fi
