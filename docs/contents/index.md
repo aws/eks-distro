@@ -104,7 +104,7 @@ commands:
 
 ```bash
 RELEASE_BRANCH=1-36
-RELEASE=12
+RELEASE=13
 kubectl apply -f https://distro.eks.amazonaws.com/crds/releases.distro.eks.amazonaws.com-v1alpha1.yaml
 kubectl apply -f https://distro.eks.amazonaws.com/kubernetes-${RELEASE_BRANCH}/kubernetes-${RELEASE_BRANCH}-eks-${RELEASE}.yaml
 kubectl get release kubernetes-${RELEASE_BRANCH}-eks-${RELEASE}
@@ -119,6 +119,7 @@ repository for the [EKS Optimized AMI](https://github.com/awslabs/amazon-eks-ami
 if you are interested in the AL2 container runtime kernel version.
 
 #### EKS-D 1.37 Version Dependencies
+* [v1-37-eks-7](releases/1-37/7/index.md) (December 29, 2026)
 * [v1-37-eks-6](releases/1-37/6/index.md) (December 08, 2026)
 * [v1-37-eks-5](releases/1-37/5/index.md) (November 25, 2026)
 * [v1-37-eks-4](releases/1-37/4/index.md) (October 26, 2026)
@@ -126,6 +127,7 @@ if you are interested in the AL2 container runtime kernel version.
 * [v1-37-eks-2](releases/1-37/2/index.md) (September 02, 2026)
 
 #### EKS-D 1.36 Version Dependencies
+* [v1-36-eks-13](releases/1-36/13/index.md) (December 29, 2026)
 * [v1-36-eks-12](releases/1-36/12/index.md) (December 08, 2026)
 * [v1-36-eks-11](releases/1-36/11/index.md) (November 30, 2026)
 * [v1-36-eks-10](releases/1-36/10/index.md) (October 26, 2026)
@@ -140,6 +142,7 @@ if you are interested in the AL2 container runtime kernel version.
 * [v1-36-eks-1](releases/1-36/1/index.md) (June 02, 2026)
 
 #### EKS-D 1.35 Version Dependencies
+* [v1-35-eks-19](releases/1-35/19/index.md) (December 29, 2026)
 * [v1-35-eks-18](releases/1-35/18/index.md) (December 08, 2026)
 * [v1-35-eks-17](releases/1-35/17/index.md) (November 30, 2026)
 * [v1-35-eks-16](releases/1-35/16/index.md) (October 26, 2026)
@@ -160,6 +163,7 @@ if you are interested in the AL2 container runtime kernel version.
 * [v1-35-eks-1](releases/1-35/1/index.md) (December 11, 2025)
 
 #### EKS-D 1.34 Version Dependencies
+* [v1-34-eks-28](releases/1-34/28/index.md) (December 29, 2026)
 * [v1-34-eks-27](releases/1-34/27/index.md) (December 08, 2026)
 * [v1-34-eks-26](releases/1-34/26/index.md) (November 30, 2026)
 * [v1-34-eks-25](releases/1-34/25/index.md) (October 26, 2026)
@@ -186,6 +190,7 @@ if you are interested in the AL2 container runtime kernel version.
 * [v1-34-eks-4](releases/1-34/4/index.md) (October 02, 2025)
 
 #### EKS-D 1.33 Version Dependencies
+* [v1-33-eks-37](releases/1-33/37/index.md) (December 29, 2026)
 * [v1-33-eks-36](releases/1-33/36/index.md) (December 08, 2026)
 * [v1-33-eks-35](releases/1-33/35/index.md) (November 30, 2026)
 * [v1-33-eks-34](releases/1-33/34/index.md) (October 26, 2026)
@@ -224,6 +229,7 @@ if you are interested in the AL2 container runtime kernel version.
 * [v1-33-eks-1](releases/1-33/1/index.md) (May 28, 2025)
 
 #### EKS-D 1.32 Version Dependencies
+* [v1-32-eks-47](releases/1-32/47/index.md) (December 29, 2026)
 * [v1-32-eks-46](releases/1-32/46/index.md) (December 08, 2026)
 * [v1-32-eks-45](releases/1-32/45/index.md) (November 30, 2026)
 * [v1-32-eks-44](releases/1-32/44/index.md) (October 26, 2026)
