@@ -68,7 +68,7 @@ https://github.com/coreos/go-semver
 ** github.com/coreos/go-systemd/v22; version v22.5.0 --
 https://github.com/coreos/go-systemd/v22
 
-** github.com/go-logr/logr; version v1.4.3 --
+** github.com/go-logr/logr; version v1.4.4 --
 https://github.com/go-logr/logr
 
 ** github.com/go-logr/stdr; version v1.2.2 --
@@ -86,8 +86,8 @@ https://github.com/go-openapi/swag
 ** github.com/google/btree; version v1.1.3 --
 https://github.com/google/btree
 
-** github.com/google/cel-go; version v0.26.0 --
-https://github.com/google/cel-go
+** github.com/cel-expr/cel-go; version v0.31.0 --
+https://github.com/cel-expr/cel-go
 
 ** github.com/google/gnostic-models; version v0.7.0 --
 https://github.com/google/gnostic-models
@@ -143,37 +143,37 @@ https://github.com/open-telemetry/opentelemetry-go-contrib
 ** go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp; version v0.61.0 --
 https://github.com/open-telemetry/opentelemetry-go-contrib
 
-** go.opentelemetry.io/otel; version v1.43.0 --
+** go.opentelemetry.io/otel; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/exporters/otlp/otlptrace; version v1.34.0 --
+** go.opentelemetry.io/otel/exporters/otlp/otlptrace; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc; version v1.34.0 --
+** go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/metric; version v1.43.0 --
+** go.opentelemetry.io/otel/metric; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/sdk; version v1.43.0 --
+** go.opentelemetry.io/otel/sdk; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/otel/trace; version v1.43.0 --
+** go.opentelemetry.io/otel/trace; version v1.45.0 --
 https://github.com/open-telemetry/opentelemetry-go
 
-** go.opentelemetry.io/proto/otlp; version v1.5.0 --
+** go.opentelemetry.io/proto/otlp; version v1.11.0 --
 https://github.com/open-telemetry/opentelemetry-proto-go
 
 ** go.yaml.in/yaml/v2; version v2.4.3 --
 https://github.com/yaml/go-yaml
 
-** google.golang.org/genproto/googleapis/api; version v0.0.0-20250303144028-a0af3efb3deb --
+** google.golang.org/genproto/googleapis/api; version v0.0.0-20260803160001-6ac0973c030d --
 https://github.com/googleapis/go-genproto
 
-** google.golang.org/genproto/googleapis/rpc; version v0.0.0-20250528174236-200df99c418a --
+** google.golang.org/genproto/googleapis/rpc; version v0.0.0-20260803160001-6ac0973c030d --
 https://github.com/googleapis/go-genproto
 
-** google.golang.org/grpc; version v1.72.2 --
+** google.golang.org/grpc; version v1.83.2 --
 https://github.com/grpc/grpc-go
 
 ** k8s.io/api; version v0.35.0 --
@@ -191,7 +191,7 @@ https://github.com/kubernetes/client-go
 ** k8s.io/cloud-provider; version v0.35.0 --
 https://github.com/kubernetes/cloud-provider
 
-** k8s.io/cloud-provider-aws; version v1.35.2 --
+** k8s.io/cloud-provider-aws; version v1.35.3 --
 https://github.com/kubernetes/cloud-provider-aws
 
 ** k8s.io/component-base; version v0.35.0 --
@@ -597,7 +597,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/antlr4-go/antlr/v4; version v4.13.0 --
+** github.com/antlr4-go/antlr/v4; version v4.13.1 --
 https://github.com/antlr4-go/antlr/v4
 
 Copyright (c) 2012-2023 The ANTLR Project. All rights reserved.
@@ -813,7 +813,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** github.com/grpc-ecosystem/grpc-gateway/v2; version v2.26.3 --
+** github.com/grpc-ecosystem/grpc-gateway/v2; version v2.29.0 --
 https://github.com/grpc-ecosystem/grpc-gateway/v2
 
 Copyright (c) 2015, Gengo, Inc.
@@ -988,34 +988,34 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** golang.org/go; version go1.26.10 --
+** golang.org/go; version go1.27.5 --
 https://github.com/golang/go
 
-** golang.org/x/crypto; version v0.52.0 --
+** golang.org/x/crypto; version v0.58.0 --
 https://go.googlesource.com/crypto
 
-** golang.org/x/exp; version v0.0.0-20240719175910-8a7402abbf56 --
+** golang.org/x/exp/slices; version v0.0.0-20261014143641-f0251eb4aa3e --
 https://go.googlesource.com/exp
 
-** golang.org/x/net; version v0.55.0 --
+** golang.org/x/net; version v0.62.0 --
 https://go.googlesource.com/net
 
-** golang.org/x/oauth2; version v0.30.0 --
+** golang.org/x/oauth2; version v0.37.0 --
 https://go.googlesource.com/oauth2
 
-** golang.org/x/sync; version v0.20.0 --
+** golang.org/x/sync; version v0.24.0 --
 https://go.googlesource.com/sync
 
-** golang.org/x/sys/unix; version v0.45.0 --
+** golang.org/x/sys/unix; version v0.49.0 --
 https://go.googlesource.com/sys
 
-** golang.org/x/term; version v0.43.0 --
+** golang.org/x/term; version v0.47.0 --
 https://go.googlesource.com/term
 
-** golang.org/x/text; version v0.37.0 --
+** golang.org/x/text; version v0.43.0 --
 https://go.googlesource.com/text
 
-** golang.org/x/time/rate; version v0.11.0 --
+** golang.org/x/time/rate; version v0.16.0 --
 https://go.googlesource.com/time
 
 Copyright 2009 The Go Authors.
@@ -1049,8 +1049,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** google.golang.org/protobuf; version v1.36.8 --
-https://go.googlesource.com/protobuf
+** google.golang.org/protobuf; version v1.36.11 --
+https://github.com/protocolbuffers/protobuf-go
 
 Copyright (c) 2018 The Go Authors. All rights reserved.
 
@@ -1330,8 +1330,8 @@ THE SOFTWARE.
 
 ------
 
-** github.com/cenkalti/backoff/v4; version v4.3.0 --
-https://github.com/cenkalti/backoff/v4
+** github.com/cenkalti/backoff/v5; version v5.0.3 --
+https://github.com/cenkalti/backoff/v5
 
 The MIT License (MIT)
 
@@ -1585,33 +1585,6 @@ SOFTWARE.
 
 ------
 
-** github.com/stoewer/go-strcase; version v1.3.0 --
-https://github.com/stoewer/go-strcase
-
-The MIT License (MIT)
-
-Copyright (c) 2017, Adrian Stoewer <adrian.stoewer@rz.ifi.lmu.de>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-------
-
 ** github.com/stretchr/objx; version v0.5.2 --
 https://github.com/stretchr/objx
 
@@ -1719,10 +1692,10 @@ THE SOFTWARE.
 
 ------
 
-** go.uber.org/zap; version v1.27.0 --
+** go.uber.org/zap; version v1.27.1 --
 https://github.com/uber-go/zap
 
-Copyright (c) 2016-2017 Uber Technologies, Inc.
+Copyright (c) 2016-2024 Uber Technologies, Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -1,42 +1,45 @@
 
+** github.com/aws/aws-sdk-go-v2; version v1.42.1 --
+https://github.com/aws/aws-sdk-go-v2
+
 ** github.com/aws/aws-sdk-go-v2/config; version v1.32.29 --
-https://github.com/aws/aws-sdk-go-v2/config
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/credentials; version v1.19.28 --
-https://github.com/aws/aws-sdk-go-v2/credentials
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/feature/ec2/imds; version v1.18.30 --
-https://github.com/aws/aws-sdk-go-v2/feature/ec2/imds
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/internal/configsources; version v1.4.30 --
-https://github.com/aws/aws-sdk-go-v2/internal/configsources
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/internal/endpoints/v2; version v2.7.30 --
-https://github.com/aws/aws-sdk-go-v2/internal/endpoints/v2
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/internal/v4a; version v1.4.31 --
-https://github.com/aws/aws-sdk-go-v2/internal/v4a
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/service/ec2; version v1.316.0 --
-https://github.com/aws/aws-sdk-go-v2/service/ec2
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding; version v1.13.13 --
-https://github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/service/internal/presigned-url; version v1.13.30 --
-https://github.com/aws/aws-sdk-go-v2/service/internal/presigned-url
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/service/signin; version v1.4.0 --
-https://github.com/aws/aws-sdk-go-v2/service/signin
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/service/sso; version v1.32.0 --
-https://github.com/aws/aws-sdk-go-v2/service/sso
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/service/ssooidc; version v1.37.0 --
-https://github.com/aws/aws-sdk-go-v2/service/ssooidc
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/aws-sdk-go-v2/service/sts; version v1.44.0 --
-https://github.com/aws/aws-sdk-go-v2/service/sts
+https://github.com/aws/aws-sdk-go-v2
 
 ** github.com/aws/smithy-go; version v1.27.3 --
 https://github.com/aws/smithy-go
@@ -54,37 +57,37 @@ https://github.com/go-openapi/jsonreference
 https://github.com/go-openapi/swag
 
 ** github.com/go-openapi/swag/cmdutils; version v0.25.5 --
-https://github.com/go-openapi/swag/cmdutils
+https://github.com/go-openapi/swag
 
 ** github.com/go-openapi/swag/conv; version v0.25.5 --
-https://github.com/go-openapi/swag/conv
+https://github.com/go-openapi/swag
 
 ** github.com/go-openapi/swag/fileutils; version v0.25.5 --
-https://github.com/go-openapi/swag/fileutils
+https://github.com/go-openapi/swag
 
 ** github.com/go-openapi/swag/jsonname; version v0.25.5 --
-https://github.com/go-openapi/swag/jsonname
+https://github.com/go-openapi/swag
 
 ** github.com/go-openapi/swag/jsonutils; version v0.25.5 --
-https://github.com/go-openapi/swag/jsonutils
+https://github.com/go-openapi/swag
 
 ** github.com/go-openapi/swag/loading; version v0.25.5 --
-https://github.com/go-openapi/swag/loading
+https://github.com/go-openapi/swag
 
 ** github.com/go-openapi/swag/mangling; version v0.25.5 --
-https://github.com/go-openapi/swag/mangling
+https://github.com/go-openapi/swag
 
 ** github.com/go-openapi/swag/netutils; version v0.25.5 --
-https://github.com/go-openapi/swag/netutils
+https://github.com/go-openapi/swag
 
 ** github.com/go-openapi/swag/stringutils; version v0.25.5 --
-https://github.com/go-openapi/swag/stringutils
+https://github.com/go-openapi/swag
 
 ** github.com/go-openapi/swag/typeutils; version v0.25.5 --
-https://github.com/go-openapi/swag/typeutils
+https://github.com/go-openapi/swag
 
 ** github.com/go-openapi/swag/yamlutils; version v0.25.5 --
-https://github.com/go-openapi/swag/yamlutils
+https://github.com/go-openapi/swag
 
 ** github.com/google/gnostic-models; version v0.7.1 --
 https://github.com/google/gnostic-models
@@ -152,7 +155,7 @@ https://github.com/kubernetes/sample-controller
 ** k8s.io/utils; version v0.0.0-20260210185600-b8788abfbbc2 --
 https://github.com/kubernetes/utils
 
-** sigs.k8s.io/aws-iam-authenticator; version v0.7.24-cvefix --
+** sigs.k8s.io/aws-iam-authenticator; version v0.7.25-cvefix --
 https://github.com/kubernetes-sigs/aws-iam-authenticator
 
 ** sigs.k8s.io/json; version v0.0.0-20250730193827-2d320260d730 --
@@ -847,10 +850,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------
 
-** golang.org/go; version go1.27.3 --
+** golang.org/go; version go1.27.4 --
 https://github.com/golang/go
 
-** golang.org/x/net; version v0.61.0 --
+** golang.org/x/net; version v0.62.0 --
 https://go.googlesource.com/net
 
 ** golang.org/x/oauth2; version v0.36.0 --
@@ -900,7 +903,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ------
 
 ** google.golang.org/protobuf; version v1.36.12-0.20260120151049-f2248ac996af --
-https://go.googlesource.com/protobuf
+https://github.com/protocolbuffers/protobuf-go
 
 Copyright (c) 2018 The Go Authors. All rights reserved.
 
@@ -1151,7 +1154,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ------
 
 ** github.com/blang/semver/v4; version v4.0.0 --
-https://github.com/blang/semver/v4
+https://github.com/blang/semver
 
 The MIT License
 
@@ -1178,7 +1181,7 @@ THE SOFTWARE.
 ------
 
 ** github.com/cespare/xxhash/v2; version v2.3.0 --
-https://github.com/cespare/xxhash/v2
+https://github.com/cespare/xxhash
 
 Copyright (c) 2016 Caleb Spare
 
@@ -1206,7 +1209,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ------
 
 ** github.com/emicklei/go-restful/v3; version v3.13.0 --
-https://github.com/emicklei/go-restful/v3
+https://github.com/emicklei/go-restful
 
 Copyright (c) 2012,2013 Ernest Micklei
 
@@ -1234,7 +1237,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ------
 
 ** github.com/fxamacker/cbor/v2; version v2.9.1 --
-https://github.com/fxamacker/cbor/v2
+https://github.com/fxamacker/cbor
 
 MIT License
 
@@ -1261,7 +1264,7 @@ SOFTWARE.
 ------
 
 ** github.com/go-viper/mapstructure/v2; version v2.5.0 --
-https://github.com/go-viper/mapstructure/v2
+https://github.com/go-viper/mapstructure
 
 The MIT License (MIT)
 
@@ -1315,7 +1318,7 @@ SOFTWARE.
 ------
 
 ** github.com/pelletier/go-toml/v2; version v2.3.0 --
-https://github.com/pelletier/go-toml/v2
+https://github.com/pelletier/go-toml
 
 The MIT License (MIT)
 
