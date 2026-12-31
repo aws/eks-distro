@@ -1,4 +1,0 @@
-69661c4e4d04b02a6712f70ec6833d35a7bc2fcbf03f972ca5b63e1e2d161342  _output/1-26/bin/aws-iam-authenticator/darwin-amd64/aws-iam-authenticator
-be3acff85964785242f7ccdeee9f31916f4fe37044405e2eae3ff2ffb4a64901  _output/1-26/bin/aws-iam-authenticator/linux-amd64/aws-iam-authenticator
-fc945d191b8a077d886ad37a6b7c7bd9e56101cff13da4f9e1273211ec11a38c  _output/1-26/bin/aws-iam-authenticator/linux-arm64/aws-iam-authenticator
-b8ab54c63fb105ddb5775111007f59549c82ecbbfe25d92ab7c9d95c5364386b  _output/1-26/bin/aws-iam-authenticator/windows-amd64/aws-iam-authenticator.exe
