@@ -254,6 +254,10 @@ update-all-dev-release-numbers:
 update-all-prod-release-numbers:
 	for r_b in $(SUPPORTED_RELEASE_BRANCHES); do RELEASE_BRANCH=$$r_b $(MAKE) update-prod-release-number; done
 
+.PHONY: test-release-branches
+test-release-branches:
+	build/lib/release_branches_test.sh
+
 .PHONY: update-dev-release-prs
 update-dev-release-prs:
 	build/update-dev-release/create_pr.sh
@@ -261,6 +265,10 @@ update-dev-release-prs:
 .PHONY: update-prod-release-prs
 update-prod-release-prs:
 	build/update-prod-release/create_pr.sh
+
+.PHONY: update-release-branches-prs
+update-release-branches-prs:
+	build/update-release-branches/create_pr.sh
 
 .PHONY: update-release-docs-prs
 update-release-docs-prs:

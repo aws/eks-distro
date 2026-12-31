@@ -27,7 +27,6 @@ source "${REPO_ROOT}/build/lib/release_pr.sh"
 MAIN_BRANCH="${PULL_BASE_REF:-main}"
 PR_BRANCH="prod-release-${MAIN_BRANCH}"
 DRY_RUN="${DRY_RUN:-false}"
-AUTOMATED_RELEASE_BRANCHES=(1-31 1-32 1-33 1-34 1-35 1-36 1-37)
 
 # Prints CoreDNS files, shared or owned by this branch, that changed between the dev release commit and ref.
 function changed_coredns_files() {
@@ -98,6 +97,7 @@ cd "${REPO_ROOT}"
 release_pr::require_job
 release_pr::fetch_main "${MAIN_BRANCH}"
 MAIN_REF="upstream/${MAIN_BRANCH}"
+AUTOMATED_RELEASE_BRANCHES=$(release_pr::supported_automated_branches "${MAIN_REF}")
 
 if [ "${DRY_RUN}" != "true" ]; then
     release_pr::setup
@@ -110,7 +110,7 @@ DEV_COMMITS=()
 CHANGED_FILES=()
 WAITING=()
 
-for RELEASE_BRANCH in "${AUTOMATED_RELEASE_BRANCHES[@]}"; do
+for RELEASE_BRANCH in ${AUTOMATED_RELEASE_BRANCHES}; do
     PROD_RELEASE=$(release_pr::read_file "${MAIN_REF}" "release/${RELEASE_BRANCH}/production/RELEASE")
     DEV_COMMIT=$(release_pr::last_commit "${MAIN_REF}" "release/${RELEASE_BRANCH}/development/RELEASE")
     PROD_COMMIT=$(release_pr::last_commit "${MAIN_REF}" "release/${RELEASE_BRANCH}/production/RELEASE")

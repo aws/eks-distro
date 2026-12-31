@@ -18,6 +18,7 @@ RELEASE_PR_UPSTREAM_REPO="aws/eks-distro"
 RELEASE_PR_GITHUB_TOKEN_FILE="/secrets/github-secrets/token"
 # shellcheck disable=SC2034
 RELEASE_PR_DEV_RELEASE_BUCKET="eks-distro-dev-release-artifacts"
+RELEASE_PR_AUTOMATED_BRANCHES_FILE="release/AUTOMATED_RELEASE_BRANCHES"
 
 function release_pr::require_job() {
     if [ "${DRY_RUN:-false}" != "true" ] && [ -z "${JOB_TYPE:-}" ]; then
@@ -82,6 +83,62 @@ function release_pr::read_file() {
     if git cat-file -e "${ref}:${path}" 2>/dev/null; then
         git show "${ref}:${path}" | tr -d '[:space:]'
     fi
+}
+
+function release_pr::automated_branches() {
+    local -r ref="$1"
+    local branches
+    branches=$(git show "${ref}:${RELEASE_PR_AUTOMATED_BRANCHES_FILE}")
+    if [ -z "${branches}" ] || grep -qvE '^1-[0-9]+$' <<< "${branches}"; then
+        echo "ERROR: ${RELEASE_PR_AUTOMATED_BRANCHES_FILE} must list one release branch such as 1-36 per line" >&2
+        return 1
+    fi
+    echo "${branches}"
+}
+
+function release_pr::cluster_versions() {
+    aws eks describe-cluster-versions --include-all --region us-west-2 \
+        --query "clusterVersions[].[clusterVersion,endOfExtendedSupportDate]" --output text
+}
+
+function release_pr::support_end_date() {
+    local -r versions="$1"
+    local -r branch="$2"
+    awk -v version="${branch/-/.}" '$1 == version && $2 ~ /^[0-9]+-[0-9]+-[0-9]+T/ { print $2 }' <<< "${versions}"
+}
+
+function release_pr::has_ended() {
+    local -r end_date="$1"
+    local end_seconds
+    end_seconds=$(date -d "${end_date}" +%s)
+    if [ "$(date +%s)" -ge "${end_seconds}" ]; then
+        echo "yes"
+    else
+        echo "no"
+    fi
+}
+
+# Prints the automated release branches that have not reached the EKS end of extended support date.
+function release_pr::supported_automated_branches() {
+    local -r ref="$1"
+    local branches versions
+    branches=$(release_pr::automated_branches "${ref}")
+    versions=$(release_pr::cluster_versions)
+
+    local branch end_date ended
+    for branch in ${branches}; do
+        end_date=$(release_pr::support_end_date "${versions}" "${branch}")
+        if [ -z "${end_date}" ]; then
+            echo "ERROR: EKS returned no end of extended support date for ${branch}" >&2
+            return 1
+        fi
+        ended=$(release_pr::has_ended "${end_date}")
+        if [ "${ended}" == "yes" ]; then
+            echo "Skipping ${branch} because EKS extended support ended at ${end_date}" >&2
+            continue
+        fi
+        echo "${branch}"
+    done
 }
 
 function release_pr::job_logs_line() {

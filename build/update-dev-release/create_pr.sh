@@ -27,7 +27,6 @@ source "${REPO_ROOT}/build/lib/release_pr.sh"
 MAIN_BRANCH="${PULL_BASE_REF:-main}"
 PR_BRANCH="dev-release-${MAIN_BRANCH}"
 DRY_RUN="${DRY_RUN:-false}"
-AUTOMATED_RELEASE_BRANCHES=(1-31 1-32 1-33 1-34 1-35 1-36 1-37)
 MIN_COPY_AGE_SECONDS="${MIN_COPY_AGE_SECONDS:-1800}"
 if [[ ! "${MIN_COPY_AGE_SECONDS}" =~ ^[0-9]+$ ]]; then
     echo "ERROR: MIN_COPY_AGE_SECONDS must be a non-negative integer, got '${MIN_COPY_AGE_SECONDS}'" >&2
@@ -160,6 +159,7 @@ cd "${REPO_ROOT}"
 release_pr::require_job
 release_pr::fetch_main "${MAIN_BRANCH}"
 MAIN_REF="upstream/${MAIN_BRANCH}"
+AUTOMATED_RELEASE_BRANCHES=$(release_pr::supported_automated_branches "${MAIN_REF}")
 
 BRANCHES=()
 FROM_VERSIONS=()
@@ -167,7 +167,7 @@ TO_VERSIONS=()
 DEV_RELEASES=()
 CHANGED_FILES=()
 
-for RELEASE_BRANCH in "${AUTOMATED_RELEASE_BRANCHES[@]}"; do
+for RELEASE_BRANCH in ${AUTOMATED_RELEASE_BRANCHES}; do
     PIN_FILE="release/${RELEASE_BRANCH}/development/PLATFORM_VERSION"
     PINNED=$(release_pr::read_file "${MAIN_REF}" "${PIN_FILE}")
     DEV_RELEASE=$(release_pr::read_file "${MAIN_REF}" "release/${RELEASE_BRANCH}/development/RELEASE")
