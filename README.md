@@ -58,6 +58,12 @@ To receive notifications about new EKS-D releases, subscribe to the EKS-D update
 Source: https://github.com/cncf/artwork/tree/master/projects/kubernetes/certified-kubernetes
 -->
 
+### Kubernetes 1-38
+
+| Release | Manifest | Kubernetes Version                                                      |
+| -- | --- |-------------------------------------------------------------------------|
+| 1 | [v1-38-eks-1](https://distro.eks.amazonaws.com/kubernetes-1-38/kubernetes-1-38-eks-1.yaml) | [v1.38.0-rc.0](https://github.com/kubernetes/kubernetes/release/tag/v1.38.0-rc.0) |
+
 ### Kubernetes 1-37
 
 | Release | Manifest | Kubernetes Version                                                      |
